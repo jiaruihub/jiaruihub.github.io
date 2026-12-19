@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+NAV_PAGES = [ROOT / folder / "index.html" for folder in ("", "research", "personal")]
 pages = {}
 references = []
 errors = []
@@ -16,6 +17,14 @@ def report(path, message, line=None):
     errors.append(f"{location}: {message}")
 
 
+def local_target(source, url):
+    if url.scheme or url.netloc:
+        return None
+    base = ROOT if url.path.startswith("/") else source.parent
+    target = (base / unquote(url.path).lstrip("/")).resolve() if url.path else source
+    return target / "index.html" if target.is_dir() else target
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -23,6 +32,8 @@ class Page(HTMLParser):
         self.ids = set()
         self.lang = self.title = ""
         self.in_title = self.body_started = self.redirect = False
+        self.in_nav = False
+        self.nav_links = []
         self.headings = 0
 
     def handle_starttag(self, tag, attrs):
@@ -36,6 +47,16 @@ class Page(HTMLParser):
             self.body_started = True
         if tag == "meta" and attrs.get("http-equiv", "").lower() == "refresh":
             self.redirect = True
+            match = re.fullmatch(r"\s*\d+(?:\.\d*)?\s*;\s*url\s*=\s*(.+)", attrs.get("content", ""), re.I)
+            if match:
+                references.append((self.path, line, match[1].strip().strip("\"'")))
+            else:
+                report(self.path, "Expected a refresh URL", line)
+        if tag == "nav":
+            self.in_nav = True
+        if self.in_nav and tag == "a" and "href" in attrs:
+            target = local_target(self.path, urlsplit(attrs["href"].strip()))
+            self.nav_links.append((target, attrs.get("aria-current") == "page"))
         if tag == "h1":
             self.headings += 1
         if tag == "img" and "alt" not in attrs:
@@ -53,12 +74,12 @@ class Page(HTMLParser):
             self.title += data
 
     def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_nav = False
         if tag == "title":
             self.in_title = False
 
 
-if not (ROOT / "index.html").is_file():
-    errors.append("Missing index.html")
 for path in sorted(ROOT.rglob("*")):
     if path.suffix not in (".html", ".css") or not path.is_file():
         continue
@@ -78,15 +99,23 @@ for path in sorted(ROOT.rglob("*")):
     if not page.redirect and page.headings != 1:
         report(path, f"Expected one h1, found {page.headings}")
 
+for path in NAV_PAGES:
+    if path not in pages:
+        report(path, "Missing navigation page")
+        continue
+    links = pages[path].nav_links
+    missing = set(NAV_PAGES).difference(target for target, _ in links)
+    for destination in sorted(missing):
+        report(path, f"Missing navigation link to {destination.relative_to(ROOT)}")
+    if [target for target, current in links if current] != [path]:
+        report(path, 'Set aria-current="page" on exactly one navigation link to this page')
+
 # Resolve links only after collecting IDs from every destination page.
 for source, line, raw in references:
     url = urlsplit(raw.strip())
-    if url.scheme or url.netloc:
+    target = local_target(source, url)
+    if target is None:
         continue
-    base = ROOT if url.path.startswith("/") else source.parent
-    target = (base / unquote(url.path).lstrip("/")).resolve() if url.path else source
-    if target.is_dir():
-        target /= "index.html"
     if not raw.strip() or not target.is_relative_to(ROOT) or not target.is_file():
         report(source, f"Broken local reference {raw!r}", line)
     elif url.fragment and target in pages and unquote(url.fragment) not in pages[target].ids:

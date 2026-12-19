@@ -14,10 +14,12 @@ Open [the local site](http://127.0.0.1:8000/) and refresh after edits.
 
 ## Editing
 
-- Edit the biography, research and personal sections in `index.html`. Each paper uses a native `details` element with a permanent fragment ID.
-- `styles.css` contains the layout and theme colors. `site.js` handles navigation, the theme preference and native dialogs.
-- `bandits.js` runs an illustrative example of regret with two changing reward probabilities.
-- The old CV, publications, projects and poetry paths redirect to the corresponding sections.
+- Edit the biography and two short research highlights in `index.html`. Each title links directly to its paper on the research page.
+- Add paper summaries to `research/index.html`. Keep the ID on each `details` element stable so shared links open the right paper. The figure and example styles live in `research/research.css`.
+- Personal work lives in `personal/` with its own page, illustration and stylesheet. New creative projects can go alongside the poetry section.
+- All three pages use the shared typography, colors and navigation styles in `styles.css`. Change the header on all three pages when adding a new navigation entry.
+- `site.js` handles theme preference, offline paths and old homepage bookmarks. `bandits.js` is loaded only on the research page.
+- Old CV, publication, project and poetry links redirect to their current destinations.
 
 ## Checks
 
@@ -29,7 +31,7 @@ node --test tests/bandits.test.js
 
 ## Credits
 
-The Flatirons illustration was created with OpenAI image generation. Newsreader, Inter and the Ma Shan Zheng name subset are bundled with their licenses in `assets/fonts/`.
+The Flatirons and swallow illustrations were created with OpenAI image generation. Newsreader, Inter and the Ma Shan Zheng name subset are bundled with their licenses in `assets/fonts/`.
 
 ## Publishing
 
