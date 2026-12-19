@@ -1,0 +1,19 @@
+#!/bin/sh
+# Publish a reviewed commit to the source and static Pages branches together.
+set -eu
+cd "$(dirname "$0")"
+test "$(git branch --show-current)" = main || { echo "Switch to main first." >&2; exit 1; }
+test -z "$(git status --porcelain)" || { echo "Review and commit your changes first." >&2; exit 1; }
+python3 tests/check.py
+node --check site.js
+node --test tests/bandits.test.js
+git fetch --no-tags origin main gh-pages
+git merge-base --is-ancestor origin/main HEAD || { echo "Integrate the remote main branch first." >&2; exit 1; }
+
+# Do not serve development files or test scripts.
+tree=$(git ls-tree HEAD -- .nojekyll index.html styles.css site.js bandits.js assets cv projects publications | git mktree)
+pages=$(git rev-parse origin/gh-pages)
+if [ "$tree" != "$(git rev-parse "$pages^{tree}")" ]; then
+  pages=$(git commit-tree "$tree" -p "$pages" -m "Publish website from $(git rev-parse --short HEAD)")
+fi
+git push --atomic origin HEAD:refs/heads/main "$pages:refs/heads/gh-pages"

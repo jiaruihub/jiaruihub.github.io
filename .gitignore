@@ -1,15 +1,11 @@
-_site
-.bundle
-.DS_store
-.idea
-.jekyll-cache
-.jekyll-metadata
-.ruby-version
-.sass-cache
-.tweet-cache
-.venv
-assets/libs/
-assets/rendercv/rendercv_output/*.typ
-Gemfile.lock
-node_modules/
-vendor
+.DS_Store
+__pycache__/
+*.pyc
+
+# Keep personal documents outside the website.
+*.pdf
+*.docx
+*.tex
+*.pages
+.env
+.env.*
