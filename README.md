@@ -34,7 +34,7 @@ node --test tests/bandits.test.js
 
 ## Credits
 
-The Flatirons, the four covers in `personal/prints-v2.webp`, the original print sheet and the swallow illustration were created with OpenAI image generation. The poems are linked on AllPoetry. Newsreader, Inter and the Ma Shan Zheng name subset are bundled with their licenses in `assets/fonts/`.
+The Flatirons, the Playground covers and the swallow illustration were created with OpenAI image generation. Writing uses the tangerine from `personal/prints-v2.webp`. The three other prints each have a separate WebP file. The Art and Code covers draw on imagery from [long March](https://allpoetry.com/poem/18953969-long-March-by-Aminoak) and [Kernels](https://allpoetry.com/poem/18909879-Kernels-by-Aminoak). Newsreader, Inter and the Ma Shan Zheng name subset are bundled with their licenses in `assets/fonts/`.
 
 ## Publishing
 

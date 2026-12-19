@@ -87,11 +87,12 @@ h1 svg { width: .68em; margin: -.04em 0 0 .12em; fill: var(--orange); transform:
   transition: transform .22s ease, box-shadow .22s;
   user-select: none; -webkit-user-select: none;
 }
-.art { display: block; position: relative; aspect-ratio: 1; background: url("prints-v2.webp") var(--pos) / 202% 202% no-repeat; }
-.orange { --pos: .5% .5%; }
-.studio { --pos: 99.5% .5%; }
-.peaks { --pos: .5% 99.5%; }
-.computer { --pos: 99.5% 99.5%; }
+.art { display: block; position: relative; aspect-ratio: 1; background: center / cover no-repeat; }
+/* Writing keeps the original crop from the four-print sheet. */
+.orange { background: url("prints-v2.webp") .5% .5% / 202% 202% no-repeat; }
+.leaves { background-image: url("art-relief.webp"); }
+.gorge { background-image: url("outdoors-relief.webp"); }
+.curves { background-image: url("code-relief.webp"); }
 .label {
   min-height: 2.6em;
   justify-content: space-between;
