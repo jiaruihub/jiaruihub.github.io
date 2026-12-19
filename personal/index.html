@@ -12,9 +12,9 @@
       if (localStorage.getItem('hubery.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="personal.css?v=a9fb87927765">
+  <link rel="stylesheet" href="personal.css?v=f5e2fea8643c">
   <link rel="stylesheet" href="../assets/home.css?v=4c69a4ad14c5">
-  <script defer src="../site.js?v=20aa293bf8f3"></script>
+  <script defer src="../site.js?v=3f853d87190b"></script>
   <script defer src="playground.js?v=39dfa058fc0d"></script>
 </head>
 <body id="personal">
@@ -24,6 +24,7 @@
     <nav aria-label="Main">
       <a href="../">About</a>
       <a href="../research/">Research</a>
+      <a href="../project/">Project</a>
       <a href="../personal/" aria-current="page">Personal</a>
     </nav>
     <button class="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false">
@@ -80,21 +81,40 @@
         <p class="credit">I used AI to make the four Playground covers.</p>
         <details class="illustrations" open>
           <summary>AI-generated artwork</summary>
-          <ul aria-label="Full-size images, open in a new tab">
+          <h3>Flatirons</h3>
+          <ul class="flatirons" aria-label="Flatirons, full-size images open in a new tab">
+            <li><a href="../assets/images/flatirons-modernist.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/flatirons-modernist.webp" width="1536" height="1024" loading="lazy"
+                alt="The peaks in cobalt and ochre triangles beneath a red disc.">
+              Geometric
+            </a></li>
+            <li><a href="../assets/images/flatirons-woodcut.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/flatirons-woodcut.webp" width="1536" height="1024" loading="lazy"
+                alt="Black ridges and pines cut into white paper under a red sun.">
+              Woodcut
+            </a></li>
             <li><a href="../assets/images/flatirons.webp" target="_blank" rel="noopener">
               <img src="../assets/images/flatirons.webp" width="1536" height="1024" loading="lazy"
                 alt="An ink landscape of Boulder’s Flatirons, with pines, three birds, and a vermilion sun.">
-              Flatirons<span aria-hidden="true"> ↗</span>
+              Ink wash
             </a></li>
+            <li><a href="../assets/images/flatirons-gouache.webp" target="_blank" rel="noopener">
+              <img src="../assets/images/flatirons-gouache.webp" width="1536" height="1024" loading="lazy"
+                alt="Ochre cliffs rise from broad strokes of blue paint beside a crooked pine.">
+              Gouache
+            </a></li>
+          </ul>
+          <h3>Other prints</h3>
+          <ul aria-label="Other prints, full-size images open in a new tab">
             <li><a href="../assets/images/folds.webp" target="_blank" rel="noopener">
               <img src="../assets/images/folds.webp" width="1200" height="800" loading="lazy"
                 alt="Indigo curves rise and fold like waves around a small orange sun.">
-              Folds<span aria-hidden="true"> ↗</span>
+              Folds
             </a></li>
             <li><a href="swallow.webp" target="_blank" rel="noopener">
               <img src="swallow.webp" width="1536" height="1024" loading="lazy"
                 alt="A swallow rests on a plum branch dotted with red blossoms.">
-              Swallow<span aria-hidden="true"> ↗</span>
+              Swallow
             </a></li>
           </ul>
         </details>

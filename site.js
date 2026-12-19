@@ -31,6 +31,7 @@ if (document.body.id === 'about') {
   // Preserve bookmarks from the original one-page design without adding a history step.
   const redirects = new Map([
     ['#research', 'research/'],
+    ['#project', 'project/'],
     ['#personal', 'personal/'],
     ['#writing', 'personal/#writing'],
     ['#variation-budget', 'research/#variation-budget'],
@@ -43,6 +44,49 @@ if (document.body.id === 'about') {
   window.addEventListener('hashchange', followBookmark);
   followBookmark();
 }
+
+// Keep the headings in place and size each scroll area to two complete rows.
+function setUpHighlights(list) {
+  const rows = [...list.children];
+  if (rows.length <= 2) return;
+  const heading = document.getElementById(list.getAttribute('aria-labelledby'));
+  const controls = document.createElement('div');
+  controls.className = 'list-controls';
+  const [up, down] = ['up', 'down'].map(direction => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Scroll ' + heading.textContent.toLowerCase() + ' ' + direction);
+    controls.append(button);
+    return button;
+  });
+  heading.after(controls);
+  list.tabIndex = 0;
+
+  function updateButtons() {
+    up.disabled = list.scrollTop <= 1;
+    down.disabled = list.scrollHeight - list.clientHeight - list.scrollTop <= 1;
+  }
+  function fitRows() {
+    const height = rows[0].getBoundingClientRect().height + rows[1].getBoundingClientRect().height;
+    list.style.setProperty('--list-height', Math.ceil(height) + 'px');
+    updateButtons();
+  }
+  function step(direction) {
+    const y = list.getBoundingClientRect().top;
+    const offsets = rows.map(row => row.getBoundingClientRect().top - y);
+    const delta = direction > 0 ? offsets.find(offset => offset > 1)
+      : offsets.reverse().find(offset => offset < -1);
+    if (delta !== undefined) list.scrollBy({top: delta});
+  }
+  up.addEventListener('click', () => step(-1));
+  down.addEventListener('click', () => step(1));
+  list.addEventListener('scroll', updateButtons);
+  const observer = new ResizeObserver(fitRows);
+  rows.forEach(row => observer.observe(row));
+  fitRows();
+}
+
+document.querySelectorAll('.highlights-list').forEach(setUpHighlights);
 
 // Wait for the full set before fading. A failed image never gets an empty turn.
 function setUpLandscapes(footer) {
@@ -58,6 +102,9 @@ function setUpLandscapes(footer) {
   prints[0].removeAttribute('aria-hidden');
   if (prints.length === 1) return;
 
+  const artwork = footer.querySelector('.landscapes');
+  const controls = footer.querySelector('.art-controls');
+  const options = controls.querySelector('[role="radiogroup"]');
   const button = footer.querySelector('.rotation');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = reducedMotion.matches;
@@ -65,23 +112,68 @@ function setUpLandscapes(footer) {
   let current = 0;
   let timer;
 
-  function advance() {
-    prints[current].setAttribute('aria-hidden', 'true');
-    current = (current + 1) % prints.length;
-    prints[current].removeAttribute('aria-hidden');
+  const selectors = prints.map((print, index) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'flatirons';
+    input.value = print.dataset.style;
+    input.checked = index === 0;
+    input.addEventListener('change', () => select(index));
+    // An already selected radio doesn't fire a change event.
+    input.addEventListener('click', () => {
+      if (index === current && !paused) select(index);
+    });
+    label.append(input, print.dataset.style);
+    options.append(label);
+    return input;
+  });
+
+  function show(index) {
+    current = (index + prints.length) % prints.length;
+    prints.forEach((print, i) => {
+      if (i === current) print.removeAttribute('aria-hidden');
+      else print.setAttribute('aria-hidden', 'true');
+    });
+    selectors[current].checked = true;
+  }
+
+  // Manual choices hold until the visitor chooses Play.
+  function select(index) {
+    paused = true;
+    syncRotation();
+    show(index);
   }
 
   function syncRotation() {
     clearInterval(timer);
-    if (inView && !document.hidden && !paused) timer = setInterval(advance, 7500);
+    if (inView && !document.hidden && !paused) timer = setInterval(() => show(current + 1), 7500);
     button.classList.toggle('paused', paused);
     button.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
   }
 
-  button.addEventListener('click', () => {
+  function toggleRotation() {
     paused = !paused;
     syncRotation();
+  }
+  button.addEventListener('click', toggleRotation);
+  artwork.addEventListener('click', toggleRotation);
+  let start;
+  artwork.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive: true});
+  artwork.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(40, 1.5 * Math.abs(dy))) {
+      if (event.cancelable) event.preventDefault();
+      select(current + (dx < 0 ? 1 : -1));
+    }
   });
+
   reducedMotion.addEventListener('change', () => {
     paused = reducedMotion.matches;
     syncRotation();
@@ -93,7 +185,7 @@ function setUpLandscapes(footer) {
   }, {threshold: .4});
   observer.observe(footer);
   syncRotation();
-  button.hidden = false;
+  controls.hidden = false;
 }
 
 const foothills = document.querySelector('.foothills');
