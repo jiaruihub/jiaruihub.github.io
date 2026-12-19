@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://jiaruihub.github.io/sitemap.xml
