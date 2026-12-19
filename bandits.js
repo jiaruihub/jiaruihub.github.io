@@ -63,10 +63,14 @@ function enableResearchPage() {
     });
   }
 
-  function showDeepLink() {
-    const paper = document.getElementById(location.hash.slice(1));
+  function revealPaper(hash) {
+    const paper = document.getElementById(hash.slice(1));
     if (paper?.matches('details.paper')) paper.open = true;
   }
-  window.addEventListener('hashchange', showDeepLink);
-  showDeepLink();
+  // Reopen a manually closed summary even when the link matches the current URL.
+  for (const link of document.querySelectorAll('.bibliography a[href^="#"]')) {
+    link.addEventListener('click', () => revealPaper(link.hash));
+  }
+  window.addEventListener('hashchange', () => revealPaper(location.hash));
+  revealPaper(location.hash);
 }

@@ -74,10 +74,8 @@ button svg, .contacts svg { stroke: currentColor; stroke-width: 1.7; stroke-line
 .skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
 
 /* Header */
-.masthead, .wordmark, nav, .contacts, .contacts a, .demo-link { display: flex; align-items: center; }
+.masthead, nav, .contacts, .contacts a, .demo-link { display: flex; align-items: center; }
 .masthead { min-height: 5rem; border-bottom: 1px solid var(--rule); }
-.wordmark { width: 2.75rem; height: 2.75rem; justify-content: center; margin-left: -.9rem; }
-[data-theme="dark"] .wordmark img { filter: brightness(1.45); }
 nav { margin-left: auto; gap: clamp(1.5rem, 3.1vw, 2.65rem); }
 nav a, .contacts a, .demo-link { font-size: .97rem; font-weight: 500; }
 nav a { position: relative; padding: .64rem 0; }

@@ -81,6 +81,10 @@ function setupPrints() {
   const story = viewer.querySelector('.story');
   const notes = document.querySelector('.notes');
   const entries = new Map();
+  const formerLinks = new Map([
+    ['#poetry', '#writing'], ['#printmaking', '#art'],
+    ['#skiing', '#outdoors'], ['#climbing', '#outdoors']
+  ]);
   let current, openedHere;
   notes.hidden = true;
   blank.remove();
@@ -104,6 +108,8 @@ function setupPrints() {
     current = null;
   }
   function showPrint(event) {
+    const replacement = formerLinks.get(location.hash);
+    if (replacement) history.replaceState(null, '', replacement);
     const entry = entries.get(location.hash);
     if (!entry) {
       viewer.close();
