@@ -3,52 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Personal · Jiarui Hu</title>
-  <meta name="description" content="Poetry by Jiarui Hu, also known as Hubery.">
+  <title>Playground · Jiarui Hu</title>
+  <meta name="description" content="Jiarui Hu’s personal playground for poetry, printmaking, skiing, and climbing.">
   <link rel="icon" href="../assets/images/dot.svg" type="image/svg+xml">
-  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     try {
       if (localStorage.getItem('hubery.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="personal.css">
   <script defer src="../site.js"></script>
+  <script defer src="playground.js"></script>
 </head>
 <body id="personal">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap masthead">
-    <a class="wordmark" href="../" aria-label="Hubery Hu, home">
-      <img src="../assets/images/dot.svg" alt="" width="15" height="15">
-      Hubery Hu
-    </a>
+  <header>
+    <a class="home" href="../" aria-label="Home"><img src="../assets/images/dot.svg" alt="" width="16" height="16"></a>
     <nav aria-label="Main">
       <a href="../">About</a>
       <a href="../research/">Research</a>
       <a href="../personal/" aria-current="page">Personal</a>
     </nav>
-    <button class="theme icon-button" type="button" hidden aria-label="Dark mode" aria-pressed="false">
-      <svg class="moon" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11 11.1Z"/></svg>
-      <svg class="sun" width="21" height="21" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    <button class="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11 11.1Z"/></svg>
+      <svg class="sun" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
     </button>
   </header>
 
-  <main class="wrap personal-space" id="main">
-    <section class="poetry" id="poetry" aria-labelledby="poetry-title">
-      <div>
-        <h1 id="poetry-title">Poetry</h1>
-        <p>I write poems in my spare time.</p>
-        <p><a href="https://allpoetry.com/Aminoak">Read my poems on AllPoetry</a></p>
-      </div>
-      <img class="illustration" src="swallow.webp" width="1536" height="1024"
-        alt="A swallow resting on a plum branch in bloom, painted in ink and vermilion.">
-    </section>
+  <main id="main">
+    <div class="intro">
+      <h1>playground<svg viewBox="0 0 88 90" aria-hidden="true">
+        <path d="m42 0 8 30 22-19-13 26 29 1-28 11 21 20-29-10 3 31-13-27-18 24 7-29L1 69l23-21L0 34l31 3L15 9l24 21Z"/>
+      </svg></h1>
+      <button id="shuffle" hidden type="button">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M2 6h3c6 0 7 12 13 12h4m-4-4 4 4-4 4M2 18h3q2 0 4-3m5-6q2-3 4-3h4m-4-4 4 4-4 4"/></svg>
+        Shuffle
+      </button>
+    </div>
+
+    <ul class="prints" aria-label="Personal interests">
+      <li><a href="#poetry" class="print" draggable="false">
+        <span class="art orange" role="img" aria-label="A tangerine in orbit among stars"></span>
+        <span class="label">poetry</span>
+      </a></li>
+      <li><a href="#printmaking" class="print" draggable="false">
+        <span class="art roller" role="img" aria-label="A brayer rolling out bright pink ink"></span>
+        <span class="label">printmaking</span>
+      </a></li>
+      <li><a href="#skiing" class="print" draggable="false">
+        <span class="art skier" role="img" aria-label="A skier carving through ultramarine shadows"></span>
+        <span class="label">skiing</span>
+      </a></li>
+      <li><a href="#climbing" class="print" draggable="false">
+        <span class="art rock" role="img" aria-label="A climber reaching for a ledge against a yellow sky"></span>
+        <span class="label">climbing</span>
+      </a></li>
+    </ul>
+    <p class="hint" hidden>Open a print to draw on it.<span> Drag to rearrange.</span></p>
+    <p class="sr" role="status"></p>
+
+    <!-- These sections stay readable as ordinary links without JavaScript. -->
+    <div class="notes">
+      <section id="poetry">
+        <h2>poetry</h2>
+        <p>I write as Aminoak.</p>
+        <ul class="poems">
+          <li><a href="https://allpoetry.com/poem/18953969-long-March-by-Aminoak">long March</a></li>
+          <li><a href="https://allpoetry.com/poem/18915046-Tangerine-by-Aminoak">Tangerine</a></li>
+          <li><a href="https://allpoetry.com/poem/18909879-Kernels-by-Aminoak">Kernels</a></li>
+          <li><a href="https://allpoetry.com/Aminoak">All poems on AllPoetry ↗</a></li>
+        </ul>
+      </section>
+      <section id="printmaking">
+        <h2>printmaking</h2>
+        <p>I got into printmaking in college. Pick an ink and leave a mark of your own.</p>
+        <p class="credit">The four illustrations on this page were made with AI.</p>
+      </section>
+      <section id="skiing">
+        <h2>skiing</h2>
+        <p>Which line would you ski down this mountain?</p>
+        <p>Sketch your turns in the snow.</p>
+      </section>
+      <section id="climbing">
+        <h2>climbing</h2>
+        <p>How would you get past the overhang?</p>
+        <p>Mark a few holds and trace a route to the top.</p>
+      </section>
+    </div>
   </main>
-  <footer class="wrap">
-    <span>© Jiarui Hu</span>
-    <a href="mailto:hubery.hu@colorado.edu">hubery.hu@colorado.edu</a>
-  </footer>
+
+  <dialog aria-labelledby="print-title">
+    <button class="close" aria-label="Close print" autofocus>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <div class="spread">
+      <div class="drawing">
+        <div class="surface">
+          <canvas width="1200" height="1200" aria-label="Draw on this print with a finger or pointer"></canvas>
+        </div>
+        <div class="inks" role="group" aria-label="Drawing tools">
+          <button type="button" aria-label="Red ink" aria-pressed="true" class="ink" style="--ink:#ff3b16"></button>
+          <button type="button" aria-label="Blue ink" aria-pressed="false" class="ink" style="--ink:#1645ea"></button>
+          <button type="button" aria-label="Black ink" aria-pressed="false" class="ink" style="--ink:#191914"></button>
+          <button type="button" aria-label="White ink" aria-pressed="false" class="ink" style="--ink:#fffdf0"></button>
+          <button type="button" class="clear" disabled>Clear</button>
+        </div>
+      </div>
+      <div class="story"></div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -6,6 +6,7 @@ test "$(git branch --show-current)" = main || { echo "Switch to main first." >&2
 test -z "$(git status --porcelain)" || { echo "Review and commit your changes first." >&2; exit 1; }
 python3 tests/check.py
 node --check site.js
+node --check personal/playground.js
 node --test tests/bandits.test.js
 git fetch --no-tags origin main gh-pages
 git merge-base --is-ancestor origin/main HEAD || { echo "Integrate the remote main branch first." >&2; exit 1; }

@@ -62,7 +62,7 @@ p a { color: var(--accent); font-weight: 500; text-decoration: underline; text-d
 p a:hover, footer a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 p, h1, h2, figure { margin: 0; }
 p + p { margin-top: 1em; }
-h1, h2, .wordmark, .paper-title { font-family: var(--serif); color: var(--ink); font-weight: 510; }
+h1, h2, .paper-title { font-family: var(--serif); color: var(--ink); font-weight: 510; }
 strong { color: var(--ink); font-weight: 620; }
 button, summary { cursor: pointer; }
 button { color: inherit; font: inherit; padding: 0; border: none; background: none; }
@@ -76,8 +76,7 @@ button svg, .contacts svg { stroke: currentColor; stroke-width: 1.7; stroke-line
 /* Header */
 .masthead, .wordmark, nav, .contacts, .contacts a, .demo-link { display: flex; align-items: center; }
 .masthead { min-height: 5rem; border-bottom: 1px solid var(--rule); }
-.wordmark { font-size: 1.5rem; font-weight: 540; gap: .62rem; letter-spacing: -.03em; line-height: 1; padding-top: .15em; }
-.wordmark img { margin-top: -.15em; }
+.wordmark { width: 2.75rem; height: 2.75rem; justify-content: center; margin-left: -.9rem; }
 [data-theme="dark"] .wordmark img { filter: brightness(1.45); }
 nav { margin-left: auto; gap: clamp(1.5rem, 3.1vw, 2.65rem); }
 nav a, .contacts a, .demo-link { font-size: .97rem; font-weight: 500; }
@@ -100,40 +99,39 @@ nav a[aria-current], nav a:hover, .contacts a:hover, .icon-button:hover { color:
   padding: clamp(2.8rem, 4.55vw, 4rem) 0 clamp(2.8rem, 4.2vw, 3.8rem);
 }
 h1 {
-  font-size: clamp(3.75rem, 5.65vw, 4.9rem);
-  line-height: 1.04;
-  font-weight: 480;
-  letter-spacing: -.046em;
-  word-spacing: .037em;
-  margin-bottom: .95rem;
+  font-size: clamp(1.78rem, 2.7vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  margin-bottom: 1rem;
 }
+.name-alt { white-space: nowrap; font-size: .85em; }
 .chinese-name {
   display: inline-block;
-  vertical-align: -.065em;
+  vertical-align: -.02em;
   white-space: nowrap;
   color: var(--name);
-  font: 400 1.33em/1 "Ma Shan Zheng", "Kaiti SC", serif;
-  letter-spacing: .045em;
+  font: 400 1.03em/1 "Ma Shan Zheng", "Kaiti SC", serif;
+  letter-spacing: .02em;
 }
 .bio p { max-width: 33em; font-size: clamp(1rem, 1.35vw, 1.11rem); line-height: 1.67; text-wrap: pretty; }
 .contacts { gap: clamp(1rem, 2.15vw, 1.9rem); list-style: none; padding: 0; margin: 1.1rem 0 -.6rem; flex-wrap: wrap; }
 .contacts a { color: var(--ink); gap: .48rem; min-height: 2.75rem; white-space: nowrap; }
 .contacts a:target { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-.landscape, .illustration {
+.landscape {
   width: 100%; height: auto;
   filter: brightness(1.016);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-[data-theme="dark"] :is(.landscape, .illustration) { mix-blend-mode: screen; filter: brightness(1.016) invert(1) hue-rotate(180deg) saturate(.8); }
+[data-theme="dark"] .landscape { mix-blend-mode: screen; filter: brightness(1.016) invert(1) hue-rotate(180deg) saturate(.8); }
 
 /* Research highlights and shared section headings */
 .block { padding: 2.9rem 0; border-top: 1px solid var(--rule); }
 .section-header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-h2 { font-size: clamp(2.2rem, 3vw, 2.7rem); line-height: 1.16; letter-spacing: -.035em; }
+h2 { font-size: clamp(1.55rem, 2.2vw, 1.88rem); line-height: 1.18; letter-spacing: -.025em; }
 .demo-link { gap: .56rem; min-height: 2.75rem; color: var(--accent); font-size: .923rem; }
 .demo-link:hover { text-decoration: underline; text-underline-offset: .22em; }
-.highlights { padding-block: 2.4rem 2rem; }
+.highlights { padding-block: 1.8rem 3rem; }
 .more-research { color: var(--accent); font-size: .95rem; font-weight: 500; padding-block: .65rem; }
 .more-research:hover, .highlights-list a:hover .paper-title { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .highlights-list { list-style: none; padding: 0; margin: .75rem 0 0; }
@@ -154,13 +152,12 @@ footer { border-top: 1px solid var(--rule); color: var(--subtle); padding: 1.65r
 @media (max-width: 49rem) {
   .wrap { width: min(88%, 36rem); }
   .masthead { min-height: 4.6rem; }
-  .wordmark { font-size: 1.38rem; gap: .5rem; }
   .theme { margin-left: 1rem; }
   .theme::before { display: none; }
   nav { gap: 1.1rem; }
   nav a { font-size: .9rem; }
   .intro { display: flex; flex-direction: column; align-items: stretch; padding: 2.7rem 0 1.65rem; }
-  h1 { font-size: clamp(3.35rem, 13vw, 4.65rem); margin-bottom: .96rem; }
+  h1 { font-size: clamp(1.6rem, 7.7vw, 2.05rem); }
   .bio p { max-width: none; }
   .contacts { margin-top: 1rem; }
   .landscape { align-self: center; width: min(80%, 23rem); margin: 1.55rem 0 0; }
@@ -168,7 +165,6 @@ footer { border-top: 1px solid var(--rule); color: var(--subtle); padding: 1.65r
 }
 @media (max-width: 36rem) {
   .masthead { min-height: 4.2rem; }
-  .wordmark { font-size: 0; gap: 0; min-width: 1.75rem; min-height: 2.75rem; }
   nav { margin-inline: auto; gap: clamp(.8rem, 4.25vw, 1.4rem); }
   nav a { font-size: .88rem; }
   .theme { margin-left: 0; }
@@ -189,7 +185,6 @@ footer { border-top: 1px solid var(--rule); color: var(--subtle); padding: 1.65r
 @media (max-width: 22rem) {
   .wrap { width: 91%; }
   nav { gap: .62rem; }
-  h1 { font-size: 14.1vw; }
   .contacts a { font-size: .88rem; }
   .theme { width: 2.3rem; margin-right: -.45rem; }
 }

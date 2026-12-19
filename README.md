@@ -16,8 +16,9 @@ Open [the local site](http://127.0.0.1:8000/) and refresh after edits.
 
 - Edit the biography and two short research highlights in `index.html`. Each title links directly to its paper on the research page.
 - Add paper summaries to `research/index.html`. Keep the ID on each `details` element stable so shared links open the right paper. The figure and example styles live in `research/research.css`.
-- Personal work lives in `personal/` with its own page, illustration and stylesheet. New creative projects can go alongside the poetry section.
-- All three pages use the shared typography, colors and navigation styles in `styles.css`. Change the header on all three pages when adding a new navigation entry.
+- About and Research use the typography, colors and navigation styles in `styles.css`. Personal has its own layout and styles in `personal/`. Change the header on all three pages when adding a new navigation entry.
+- To add a print, add an item in `.prints`, link it to a matching section in `.notes`, and give its art a background in `personal/personal.css`. Keep the existing IDs for bookmarks. No scripts are needed to read the notes or visit the poetry links.
+- `personal/playground.js` adds the print viewer, drawing, shuffling and drag controls. Sketches live in the page and disappear on reload.
 - `site.js` handles theme preference, offline paths and old homepage bookmarks. `bandits.js` is loaded only on the research page.
 - Old CV, publication, project and poetry links redirect to their current destinations.
 
@@ -26,12 +27,13 @@ Open [the local site](http://127.0.0.1:8000/) and refresh after edits.
 ```sh
 python3 tests/check.py
 node --check site.js
+node --check personal/playground.js
 node --test tests/bandits.test.js
 ```
 
 ## Credits
 
-The Flatirons and swallow illustrations were created with OpenAI image generation. Newsreader, Inter and the Ma Shan Zheng name subset are bundled with their licenses in `assets/fonts/`.
+The Flatirons, the four illustrations in `personal/prints.webp` and the unused swallow illustration were created with OpenAI image generation. The poems are linked on AllPoetry. Newsreader, Inter and the Ma Shan Zheng name subset are bundled with their licenses in `assets/fonts/`.
 
 ## Publishing
 
