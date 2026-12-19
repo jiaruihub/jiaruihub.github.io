@@ -23,3 +23,22 @@
   .home:is(:hover, :focus-visible) img,
   .home:is(:hover, :focus-visible)::after { transform: translateY(-3px) scale(1.25); }
 }
+
+/* Repeat the Playground star at the entrance to the personal pages. */
+nav a[href$="personal/"]:not([aria-current])::before, #personal h1::after {
+  content: "";
+  width: .68em;
+  aspect-ratio: 88 / 90;
+  background: var(--orange, var(--red));
+  mask: url("images/spark.svg") center / contain no-repeat;
+}
+nav a[href$="personal/"]:not([aria-current])::before {
+  position: absolute;
+  top: .54em;
+  right: -.82em;
+  transform: rotate(7deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a[href$="personal/"]::before { transition: transform .35s ease; }
+  nav a[href$="personal/"]:is(:hover, :focus-visible)::before { transform: rotate(57deg) scale(1.22); }
+}
