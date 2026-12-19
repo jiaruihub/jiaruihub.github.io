@@ -68,7 +68,7 @@ button, summary { cursor: pointer; }
 button { color: inherit; font: inherit; padding: 0; border: none; background: none; }
 a, button, .toggle, .paper-title { transition: color 150ms ease, background-color 150ms ease; }
 button svg, .contacts svg { stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-.contacts .solid, .birds { fill: currentColor; stroke: none; }
+.contacts .solid { fill: currentColor; stroke: none; }
 .wrap { width: min(85%, 70rem); margin: auto; }
 .skip { position: fixed; z-index: 2; top: 1rem; left: 1rem; background: var(--paper); padding: .6rem; }
 .skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
@@ -119,94 +119,29 @@ h1 {
 .contacts { gap: clamp(1rem, 2.15vw, 1.9rem); list-style: none; padding: 0; margin: 1.1rem 0 -.6rem; flex-wrap: wrap; }
 .contacts a { color: var(--ink); gap: .48rem; min-height: 2.75rem; white-space: nowrap; }
 .contacts a:target { color: var(--accent); text-decoration: underline; text-underline-offset: .25em; }
-.landscape {
+.landscape, .illustration {
   width: 100%; height: auto;
   filter: brightness(1.016);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
-[data-theme="dark"] .landscape { mix-blend-mode: screen; filter: brightness(1.016) invert(1) hue-rotate(180deg) saturate(.8); }
+[data-theme="dark"] :is(.landscape, .illustration) { mix-blend-mode: screen; filter: brightness(1.016) invert(1) hue-rotate(180deg) saturate(.8); }
 
-/* Research */
+/* Research highlights and shared section headings */
 .block { padding: 2.9rem 0; border-top: 1px solid var(--rule); }
-.section-header, footer, .personal { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.section-header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 h2 { font-size: clamp(2.2rem, 3vw, 2.7rem); line-height: 1.16; letter-spacing: -.035em; }
 .demo-link { gap: .56rem; min-height: 2.75rem; color: var(--accent); font-size: .923rem; }
 .demo-link:hover { text-decoration: underline; text-underline-offset: .22em; }
-.paper + .paper { border-top: 1px solid var(--rule); }
-.paper summary {
-  list-style: none;
-  display: grid;
-  align-items: center;
-  grid-template-columns: var(--thumb) 1fr 2.4rem;
-  gap: var(--gap);
-  padding: 1.65rem 0;
-}
-.paper summary::-webkit-details-marker { display: none; }
-.thumbnail { display: block; background: var(--tint); border-radius: .48rem; }
-.thumbnail svg { width: 100%; display: block; }
-.grid, .red-line, .blue-line, .switch-line { fill: none; stroke: var(--subtle); stroke-width: 1.5; }
-.grid { opacity: .29; stroke-width: 1; }
-.red-line, .blue-line { stroke-width: 2; }
-.blue-line { stroke: var(--blue); }
-.red-line { stroke: var(--red); }
-.blue-dots { fill: var(--blue); }
-.red-dots { fill: var(--red); }
-.citation { display: flex; flex-direction: column; gap: .28rem; }
-.paper-title { font-size: clamp(1.36rem, 2vw, 1.65rem); font-weight: 535; line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }
-.authors { font-size: .956rem; color: var(--subtle); }
-.venue { font-size: .89rem; color: var(--accent); font-weight: 575; }
-.pending { color: var(--subtle); }
-.toggle {
-  justify-self: end;
-  width: 2.14rem;
-  height: 2.14rem;
-  border: 1px solid var(--rule);
-  color: var(--copy);
-  border-radius: 50%;
-  display: grid;
-  place-content: center;
-}
-.toggle::before, .toggle::after {
-  content: ""; grid-area: 1 / 1; background: currentColor; width: .82rem; height: 1.5px;
-}
-.toggle::after { transform: rotate(90deg); }
-[open] .toggle::after { transform: rotate(0deg); }
-summary:hover .toggle { color: var(--paper); background: var(--accent); border-color: var(--accent); }
-summary:hover .paper-title { color: var(--accent); }
-.summary-text { padding: 0 3rem 1.7rem calc(var(--thumb) + var(--gap)); }
-.summary-text p { max-width: 65ch; }
-.paper:last-child:not([open]) summary { padding-bottom: .2rem; }
-.paper:last-child .summary-text { padding-bottom: 0; }
-.personal p { margin-top: .85rem; font-size: 1.055rem; }
-.birds { width: 8rem; color: var(--copy); margin-right: 3.5%; flex-shrink: 0; }
+.highlights { padding-block: 2.4rem 2rem; }
+.more-research { color: var(--accent); font-size: .95rem; font-weight: 500; padding-block: .65rem; }
+.more-research:hover, .highlights-list a:hover .paper-title { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.highlights-list { list-style: none; padding: 0; margin: .75rem 0 0; }
+.highlights-list a { display: grid; grid-template-columns: 6.6rem 1fr; align-items: baseline; padding: .86rem 0; }
+.highlights-list li + li { border-top: 1px solid var(--rule); }
+.venue { color: var(--accent); font-size: .89rem; font-weight: 575; }
+.paper-title { font-size: clamp(1.28rem, 1.78vw, 1.48rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: pretty; }
 footer { border-top: 1px solid var(--rule); color: var(--subtle); padding: 1.65rem 0 2.5rem; font-size: .9rem; }
-
-/* Interactive bandit example */
-html:has(dialog[open]) { overflow: hidden; }
-dialog {
-  max-width: min(91vw, 36rem);
-  padding: clamp(1.25rem, 4vw, 2.2rem);
-  background: var(--paper);
-  color: var(--copy);
-  border: 1px solid var(--rule);
-  border-radius: .85rem;
-}
-dialog::backdrop { background: rgb(10 20 30 / .46); }
-dialog h2 { margin: .15rem 2rem .9rem 0; font-size: 2rem; }
-.close { position: absolute; right: .6rem; top: .65rem; font-size: 1.65rem; }
-#plot { width: 100%; display: block; overflow: visible; }
-#plot text { fill: var(--subtle); font-size: 14px; }
-.loss { fill: var(--accent); fill-opacity: .24; }
-.switch-line { stroke: var(--ink); stroke-dasharray: 4 3; }
-.legend { font-size: .9rem; display: flex; justify-content: center; gap: 1.3rem; margin-top: .8rem; }
-.legend span::before { content: ""; display: inline-block; width: 1.2rem; height: 3px; vertical-align: middle; margin-right: .36rem; background: var(--red); }
-.legend span + span::before { background: repeating-linear-gradient(to right, var(--blue) 0 7px, transparent 7px 10px); }
-#plot .blue-line { stroke-dasharray: 7 4; }
-.slider-label { margin-top: 1rem; display: flex; justify-content: space-between; }
-output, #result { font-weight: 570; font-variant-numeric: tabular-nums; color: var(--ink); }
-input[type="range"] { width: 100%; height: 2.4rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
-.note { font-size: .93rem; color: var(--subtle); }
 
 @media (max-width: 63rem) {
   .wrap { width: 89%; }
@@ -230,11 +165,6 @@ input[type="range"] { width: 100%; height: 2.4rem; margin: 0; accent-color: var(
   .contacts { margin-top: 1rem; }
   .landscape { align-self: center; width: min(80%, 23rem); margin: 1.55rem 0 0; }
   .block { padding: 2.1rem 0; }
-  .paper summary { grid-template-columns: 6.2rem 1fr 1.8rem; gap: .9rem; padding: 1.5rem 0; }
-  .authors { font-size: .91rem; }
-  .summary-text { padding: 0 0 1.5rem; }
-  .toggle { width: 1.8rem; height: 1.8rem; }
-  .birds { width: 5.5rem; margin-right: 0; }
 }
 @media (max-width: 36rem) {
   .masthead { min-height: 4.2rem; }
@@ -244,13 +174,10 @@ input[type="range"] { width: 100%; height: 2.4rem; margin: 0; accent-color: var(
   .theme { margin-left: 0; }
   .contacts { gap: clamp(.8rem, 3.15vw, 1.25rem); }
   .contacts a { gap: .4rem; font-size: .91rem; }
+  .highlights-list { margin-top: .22rem; }
+  .highlights-list a { grid-template-columns: 1fr; gap: .3rem; padding: 1rem 0; }
+  .highlights { padding-bottom: 1.25rem; }
   .section-header { flex-direction: column; align-items: flex-start; gap: .1rem; }
-  .paper summary { grid-template-columns: 1fr 2rem; align-items: start; padding: 1.15rem 0; }
-  .paper-title { font-size: 1.42rem; }
-  .thumbnail { display: none; }
-  .birds { display: none; }
-  #plot text { font-size: 18px; }
-  dialog h2 { font-size: 1.77rem; }
   footer { font-size: .82rem; flex-wrap: wrap; }
 }
 @media (max-width: 29rem) {
@@ -265,12 +192,6 @@ input[type="range"] { width: 100%; height: 2.4rem; margin: 0; accent-color: var(
   h1 { font-size: 14.1vw; }
   .contacts a { font-size: .88rem; }
   .theme { width: 2.3rem; margin-right: -.45rem; }
-  #plot text { font-size: 20px; }
-  dialog h2 { font-size: 1.6rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes locate { 0%, 48% { color: var(--accent); } }
-  .block:target h2 { animation: locate 1.35s ease-out; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none; }

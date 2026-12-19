@@ -15,39 +15,31 @@ theme.addEventListener('click', () => {
 syncThemeButton();
 theme.hidden = false;
 
-// Highlight the selected anchor even when the whole page fits in the viewport.
-function currentSection() {
-  const section = document.getElementById(location.hash.slice(1))?.closest('main > section');
-  const active = section?.id || 'about';
-  for (const link of document.querySelectorAll('nav a[href^="#"]')) {
-    if (link.hash === '#' + active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+// Directory URLs are served by GitHub Pages. A local file needs an explicit filename.
+function pageURL(path) {
+  const url = new URL(path, location.href);
+  if (url.protocol === 'file:' && url.pathname.endsWith('/')) url.pathname += 'index.html';
+  return url.href;
+}
+if (location.protocol === 'file:') {
+  for (const link of document.querySelectorAll('a[href]')) {
+    if (link.protocol === 'file:') link.href = pageURL(link.href);
   }
 }
-window.addEventListener('hashchange', currentSection);
-currentSection();
 
-// Only show enhanced controls when the browser supports native dialogs.
-for (const trigger of document.querySelectorAll('[data-dialog]')) {
-  const dialog = document.getElementById(trigger.dataset.dialog);
-  if (!dialog?.showModal) continue;
-  trigger.setAttribute('aria-haspopup', 'dialog');
-  trigger.setAttribute('aria-controls', dialog.id);
-  trigger.addEventListener('click', event => {
-    event.preventDefault();
-    dialog.showModal();
-  });
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
+// Preserve bookmarks from the original one-page design without adding a history step.
+if (document.body.id === 'about') {
+  const redirects = new Map([
+    ['#research', 'research/'],
+    ['#personal', 'personal/'],
+    ['#writing', 'personal/#poetry'],
+    ['#variation-budget', 'research/#variation-budget'],
+    ['#sparse-linear-bandits', 'research/#sparse-linear-bandits']
+  ]);
+  function followBookmark() {
+    const target = redirects.get(location.hash);
+    if (target) location.replace(pageURL(target));
+  }
+  window.addEventListener('hashchange', followBookmark);
+  followBookmark();
 }
-
-function showDeepLink() {
-  const paper = document.getElementById(location.hash.slice(1));
-  if (paper?.matches('details.paper')) paper.open = true;
-}
-window.addEventListener('hashchange', showDeepLink);
-showDeepLink();

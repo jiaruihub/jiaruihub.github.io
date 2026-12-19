@@ -38,5 +38,35 @@ function setUpExample() {
   document.querySelector('[data-dialog="experiment"]').hidden = false;
 }
 
-if (typeof document !== 'undefined') setUpExample();
+if (typeof document !== 'undefined') {
+  setUpExample();
+  enableResearchPage();
+}
 if (typeof module !== 'undefined') module.exports = { calculateRegret };
+
+function enableResearchPage() {
+  // Only show enhanced controls when the browser supports native dialogs.
+  for (const trigger of document.querySelectorAll('[data-dialog]')) {
+    const dialog = document.getElementById(trigger.dataset.dialog);
+    if (!dialog?.showModal) continue;
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', dialog.id);
+    trigger.addEventListener('click', event => {
+      event.preventDefault();
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+    });
+  }
+
+  function showDeepLink() {
+    const paper = document.getElementById(location.hash.slice(1));
+    if (paper?.matches('details.paper')) paper.open = true;
+  }
+  window.addEventListener('hashchange', showDeepLink);
+  showDeepLink();
+}

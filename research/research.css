@@ -1,0 +1,90 @@
+.research-intro { padding: clamp(2.75rem, 4.55vw, 4rem) 0 2.5rem; }
+.research-intro p { font-size: clamp(1rem, 1.35vw, 1.11rem); max-width: 66ch; text-wrap: pretty; }
+.paper[open]:target .paper-title { color: var(--accent); }
+.paper + .paper { border-top: 1px solid var(--rule); }
+.paper summary {
+  list-style: none;
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--thumb) 1fr 2.4rem;
+  gap: var(--gap);
+  padding: 1.65rem 0;
+}
+.paper summary::-webkit-details-marker { display: none; }
+.thumbnail { display: block; background: var(--tint); border-radius: .48rem; }
+.thumbnail svg { width: 100%; display: block; }
+.grid, .red-line, .blue-line, .switch-line { fill: none; stroke: var(--subtle); stroke-width: 1.5; }
+.grid { opacity: .29; stroke-width: 1; }
+.red-line, .blue-line { stroke-width: 2; }
+.blue-line { stroke: var(--blue); }
+.red-line { stroke: var(--red); }
+.blue-dots { fill: var(--blue); }
+.red-dots { fill: var(--red); }
+.citation { display: flex; flex-direction: column; gap: .28rem; }
+.paper-title { font-size: clamp(1.36rem, 2vw, 1.65rem); font-weight: 535; line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }
+.authors { font-size: .956rem; color: var(--subtle); }
+.toggle {
+  justify-self: end;
+  width: 2.14rem;
+  height: 2.14rem;
+  border: 1px solid var(--rule);
+  color: var(--copy);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+}
+.toggle::before, .toggle::after {
+  content: ""; grid-area: 1 / 1; background: currentColor; width: .82rem; height: 1.5px;
+}
+.toggle::after { transform: rotate(90deg); }
+[open] .toggle::after { transform: rotate(0deg); }
+summary:hover .toggle { color: var(--paper); background: var(--accent); border-color: var(--accent); }
+summary:hover .paper-title { color: var(--accent); }
+.summary-text { padding: 0 3rem 1.7rem calc(var(--thumb) + var(--gap)); }
+.summary-text p { max-width: 65ch; }
+.paper:last-child:not([open]) summary { padding-bottom: .2rem; }
+.paper:last-child .summary-text { padding-bottom: 0; }
+
+/* Interactive bandit example */
+html:has(dialog[open]) { overflow: hidden; }
+dialog {
+  max-width: min(91vw, 36rem);
+  padding: clamp(1.25rem, 4vw, 2.2rem);
+  background: var(--paper);
+  color: var(--copy);
+  border: 1px solid var(--rule);
+  border-radius: .85rem;
+}
+dialog::backdrop { background: rgb(10 20 30 / .46); }
+dialog h2 { margin: .15rem 2rem .9rem 0; font-size: 2rem; }
+.close { position: absolute; right: .6rem; top: .65rem; font-size: 1.65rem; }
+#plot { width: 100%; display: block; overflow: visible; }
+#plot text { fill: var(--subtle); font-size: 14px; }
+.loss { fill: var(--accent); fill-opacity: .24; }
+.switch-line { stroke: var(--ink); stroke-dasharray: 4 3; }
+.legend { font-size: .9rem; display: flex; justify-content: center; gap: 1.3rem; margin-top: .8rem; }
+.legend span::before { content: ""; display: inline-block; width: 1.2rem; height: 3px; vertical-align: middle; margin-right: .36rem; background: var(--red); }
+.legend span + span::before { background: repeating-linear-gradient(to right, var(--blue) 0 7px, transparent 7px 10px); }
+#plot .blue-line { stroke-dasharray: 7 4; }
+.slider-label { margin-top: 1rem; display: flex; justify-content: space-between; }
+output, #result { font-weight: 570; font-variant-numeric: tabular-nums; color: var(--ink); }
+input[type="range"] { width: 100%; height: 2.4rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.note { font-size: .93rem; color: var(--subtle); }
+
+@media (max-width: 49rem) {
+  .paper summary { grid-template-columns: 6.2rem 1fr 1.8rem; gap: .9rem; padding: 1.5rem 0; }
+  .authors { font-size: .91rem; }
+  .summary-text { padding: 0 0 1.5rem; }
+  .toggle { width: 1.8rem; height: 1.8rem; }
+}
+@media (max-width: 36rem) {
+  .paper summary { grid-template-columns: 1fr 2rem; align-items: start; padding: 1.15rem 0; }
+  .paper-title { font-size: 1.42rem; }
+  .thumbnail { display: none; }
+  #plot text { font-size: 18px; }
+  dialog h2 { font-size: 1.77rem; }
+}
+@media (max-width: 22rem) {
+  #plot text { font-size: 20px; }
+  dialog h2 { font-size: 1.6rem; }
+}
