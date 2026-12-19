@@ -39,3 +39,5 @@ The Flatirons, the four covers in `personal/prints-v2.webp`, the original print 
 ## Publishing
 
 GitHub Pages serves the root of `gh-pages`. Review the changes, commit them on `main` and run `./publish.sh`. This checks the site and updates both branches together. A plain push to `main` updates the source only.
+
+For each local CSS and JavaScript file, the published HTML includes a version based on the file contents. Returning visitors get fresh styles and scripts when they change. The source and local preview keep their original paths. Use a new filename when replacing an image in a stylesheet.

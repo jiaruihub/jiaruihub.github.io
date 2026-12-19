@@ -13,6 +13,7 @@ git merge-base --is-ancestor origin/main HEAD || { echo "Integrate the remote ma
 
 # Do not serve development files or test scripts.
 tree=$(git ls-tree HEAD -- .nojekyll index.html styles.css site.js bandits.js assets cv projects publications research personal | git mktree)
+tree=$(python3 scripts/version_assets.py "$tree")
 pages=$(git rev-parse origin/gh-pages)
 if [ "$tree" != "$(git rev-parse "$pages^{tree}")" ]; then
   pages=$(git commit-tree "$tree" -p "$pages" -m "Publish website from $(git rev-parse --short HEAD)")
