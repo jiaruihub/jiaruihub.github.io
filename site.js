@@ -43,3 +43,58 @@ if (document.body.id === 'about') {
   window.addEventListener('hashchange', followBookmark);
   followBookmark();
 }
+
+// Wait for the full set before fading. A failed image never gets an empty turn.
+function setUpLandscapes(footer) {
+  const prints = [];
+  for (const image of footer.querySelectorAll('img')) {
+    if (image.naturalWidth) prints.push(image);
+    else image.hidden = true;
+  }
+  if (!prints.length) {
+    footer.hidden = true;
+    return;
+  }
+  prints[0].removeAttribute('aria-hidden');
+  if (prints.length === 1) return;
+
+  const button = footer.querySelector('.rotation');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reducedMotion.matches;
+  let inView = false;
+  let current = 0;
+  let timer;
+
+  function advance() {
+    prints[current].setAttribute('aria-hidden', 'true');
+    current = (current + 1) % prints.length;
+    prints[current].removeAttribute('aria-hidden');
+  }
+
+  function syncRotation() {
+    clearInterval(timer);
+    if (inView && !document.hidden && !paused) timer = setInterval(advance, 7500);
+    button.classList.toggle('paused', paused);
+    button.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  }
+
+  button.addEventListener('click', () => {
+    paused = !paused;
+    syncRotation();
+  });
+  reducedMotion.addEventListener('change', () => {
+    paused = reducedMotion.matches;
+    syncRotation();
+  });
+  document.addEventListener('visibilitychange', syncRotation);
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .4;
+    syncRotation();
+  }, {threshold: .4});
+  observer.observe(footer);
+  syncRotation();
+  button.hidden = false;
+}
+
+const foothills = document.querySelector('.foothills');
+if (foothills) window.addEventListener('load', () => setUpLandscapes(foothills));
