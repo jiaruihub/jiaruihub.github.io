@@ -13,9 +13,9 @@
       if (localStorage.getItem('hubery.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css?v=e5935f8ee06a">
-  <link rel="stylesheet" href="assets/home.css?v=c7239dd5a434">
-  <script defer src="site.js?v=3bb2d1164312"></script>
+  <link rel="stylesheet" href="styles.css?v=abf2e16bb338">
+  <link rel="stylesheet" href="assets/home.css?v=4c69a4ad14c5">
+  <script defer src="site.js?v=e2d7e8e1c6d2"></script>
 </head>
 <body id="about">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,8 @@
         <h1 id="name">Hey, I’m Jiarui Hu <span class="name-alt">(<span class="chinese-name" lang="zh-Hans">胡家睿</span>).</span></h1>
         <p>You can also call me <strong>Hubery</strong>. I’m a PhD student in computer science at the
           <a href="https://www.colorado.edu/cs/">University of Colorado Boulder</a>, advised by
-          <a href="https://spot.colorado.edu/~lich1539/">Lijun Chen</a>. I earned my BA in mathematics and computer science at <a href="https://www.pomona.edu/">Pomona College</a>.</p>
+          <a href="https://spot.colorado.edu/~lich1539/">Lijun Chen</a>. I earned my BA in mathematics and computer science at <a href="https://www.pomona.edu/">Pomona College</a>.
+          Feel free to <a id="cv" href="mailto:hubery.hu@colorado.edu?subject=CV%20request">request my CV by email</a>.</p>
         <p>I’m interested in how AI and quantum computing can work together. Right now, I study quantum algorithms for sequential decision-making. More broadly, I like figuring out how complex systems work and how to improve them, from AI infrastructure to financial markets.</p>
         <ul class="contacts" aria-label="Contact and profiles">
           <li><a href="mailto:hubery.hu@colorado.edu">
@@ -55,30 +56,8 @@
           <li><a href="https://www.linkedin.com/in/huberyhu">
             <svg width="19" height="19" viewBox="0 0 24 24" class="solid" aria-hidden="true"><path fill-rule="evenodd" d="M3.2 1.2h17.6a2 2 0 0 1 2 2v17.6a2 2 0 0 1-2 2H3.2a2 2 0 0 1-2-2V3.2a2 2 0 0 1 2-2ZM6.4 8a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6Zm-1.6 1.5h3.1v10H4.8Zm5.2 0v10h3.1v-5c0-1.4.3-2.6 1.9-2.6 1.6 0 1.7 1.3 1.7 2.7v4.9h3.1V14c0-2.7-.6-4.8-3.9-4.8-1.4 0-2.4.7-2.9 1.6V9.5Z"/></svg>
             LinkedIn</a></li>
-          <li><a id="cv" href="mailto:hubery.hu@colorado.edu?subject=CV%20request" aria-label="Request CV by email" title="Request CV by email">
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Z"/><path d="M14 2v6h5M8.5 12h7m-7 4h5"/></svg>
-            Request CV</a></li>
         </ul>
       </div>
-      <figure class="gallery" aria-label="Illustrations">
-        <div class="pictures" aria-live="polite" aria-atomic="true">
-          <img src="assets/images/flatirons.webp" width="1536" height="1024" data-title="Flatirons"
-            alt="An ink landscape of Boulder’s Flatirons, with pines, three birds, and a vermilion sun." fetchpriority="high">
-          <img src="assets/images/folds.webp" width="1200" height="800" data-title="Folds"
-            alt="Indigo curves rise and fold like waves around a small orange sun." fetchpriority="low" hidden>
-          <img src="personal/swallow.webp" width="1536" height="1024" data-title="Swallow"
-            alt="A swallow rests on a plum branch dotted with red blossoms." fetchpriority="low" hidden>
-        </div>
-        <div class="gallery-controls" hidden>
-          <button type="button" aria-label="Previous illustration">
-            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4.5-5.5 5.5 5.5 5.5"/></svg>
-          </button>
-          <div role="radiogroup" aria-label="Choose an illustration"></div>
-          <button type="button" aria-label="Next illustration">
-            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4.5 5.5 5.5-5.5 5.5"/></svg>
-          </button>
-        </div>
-      </figure>
     </section>
 
     <section class="block highlights" aria-labelledby="highlights-title">
@@ -102,5 +81,10 @@
       </ul>
     </section>
   </main>
+
+  <footer class="foothills">
+    <img src="assets/images/flatirons.webp" width="1536" height="1024"
+      alt="A vermilion sun above the ridgeline of Boulder’s Flatirons.">
+  </footer>
 </body>
 </html>
