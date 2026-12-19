@@ -1,0 +1,25 @@
+/* The blue dot echoes the sun above the Flatirons. */
+.home {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-left: -9px;
+}
+.home img, .home::after { grid-area: 1 / 1; }
+.home::after {
+  content: "";
+  width: 26px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 60%, #ff6729, #d43c1b);
+  opacity: 0;
+}
+[data-theme="dark"] .home img { filter: brightness(1.45); }
+.home:is(:hover, :focus-visible)::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .home img, .home::after { transition: transform .36s ease, opacity .3s ease; }
+  .home:is(:hover, :focus-visible) img,
+  .home:is(:hover, :focus-visible)::after { transform: translateY(-3px) scale(1.25); }
+}

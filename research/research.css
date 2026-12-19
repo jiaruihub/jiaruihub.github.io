@@ -45,6 +45,25 @@ summary:hover .paper-title { color: var(--accent); }
 .paper:last-child:not([open]) summary { padding-bottom: .2rem; }
 .paper:last-child .summary-text { padding-bottom: 0; }
 
+.bibliography ol { padding: 0; margin: 1rem 0 0; list-style: none; }
+.bibliography li {
+  display: grid;
+  grid-template-columns: var(--thumb) 1fr;
+  gap: var(--gap);
+  align-items: baseline;
+  padding: 1.05rem 0;
+}
+.bibliography li + li { border-top: 1px solid var(--rule); }
+.bibliography li:last-child { padding-bottom: 0; }
+.bibliography .where { font-size: .87rem; font-weight: 570; color: var(--accent); }
+.bibliography h3 { font-size: 1.01rem; font-weight: 580; line-height: 1.42; margin: 0; color: var(--ink); text-wrap: pretty; }
+.bibliography p { color: var(--subtle); font-size: .9rem; margin-top: .2rem; }
+.bibliography h3 a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .22em; }
+.bibliography h3 a:hover, .bibliography :target h3 a { color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 49rem) {
+  .bibliography li { grid-template-columns: 1fr; gap: .36rem; }
+}
+
 /* Interactive bandit example */
 html:has(dialog[open]) { overflow: hidden; }
 dialog {

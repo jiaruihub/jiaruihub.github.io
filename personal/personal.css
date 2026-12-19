@@ -41,10 +41,8 @@ button svg { stroke: currentColor; stroke-width: 1.85; fill: none; stroke-lineca
 .skip:focus { position: fixed; top: .5rem; background: var(--desk); z-index: 3; padding: .5rem; }
 header, nav, .intro, .label, #shuffle, .inks { display: flex; align-items: center; }
 header { min-height: clamp(4rem, 10vh, 6rem); gap: 1.1rem; }
-.home, .theme, .close, .ink { display: grid; place-items: center; width: 44px; height: 44px; }
-.home { margin-left: -14px; }
+.theme, .close, .ink { display: grid; place-items: center; width: 44px; height: 44px; }
 .theme { margin-left: auto; margin-right: -12px; }
-[data-theme="dark"] .home img { filter: brightness(1.5); }
 :root:not([data-theme="dark"]) .sun, [data-theme="dark"] .moon { display: none; }
 nav { font: .94rem/1 var(--mono); gap: clamp(.95rem, 2.5vw, 2rem); }
 nav a { padding: 1rem 0; text-decoration: none; }
@@ -89,11 +87,11 @@ h1 svg { width: .68em; margin: -.04em 0 0 .12em; fill: var(--orange); transform:
   transition: transform .22s ease, box-shadow .22s;
   user-select: none; -webkit-user-select: none;
 }
-.art { display: block; position: relative; aspect-ratio: 1; background: url("prints.webp") var(--pos) / 202% 202% no-repeat; }
+.art { display: block; position: relative; aspect-ratio: 1; background: url("prints-v2.webp") var(--pos) / 202% 202% no-repeat; }
 .orange { --pos: .5% .5%; }
-.roller { --pos: 99.5% .5%; }
-.skier { --pos: .5% 99.5%; }
-.rock { --pos: 99.5% 99.5%; }
+.studio { --pos: 99.5% .5%; }
+.peaks { --pos: .5% 99.5%; }
+.computer { --pos: 99.5% 99.5%; }
 .label {
   min-height: 2.6em;
   justify-content: space-between;
@@ -116,10 +114,10 @@ h1 svg { width: .68em; margin: -.04em 0 0 .12em; fill: var(--orange); transform:
 .notes { max-width: 38rem; margin: auto; }
 .notes section { padding-top: 2rem; }
 h2 { font-size: clamp(2rem, 3.75vw, 3rem); letter-spacing: -.04em; }
-.poems { list-style: none; padding: 0; margin: .9rem 0 0; }
-.poems a { display: inline-block; padding: .43rem 0; color: #173fac; }
-.poems a:hover { text-decoration-thickness: 2px; }
-[data-theme="dark"] .notes .poems a { color: var(--blue); }
+.links { list-style: none; padding: 0; margin: .9rem 0 0; }
+.links a { display: inline-block; padding: .43rem 0; color: #173fac; }
+.links a:hover { text-decoration-thickness: 2px; }
+[data-theme="dark"] .notes .links a { color: var(--blue); }
 
 /* An open print and its washable ink layer. */
 html:has(dialog[open]) { overflow: hidden; }
@@ -169,8 +167,8 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events
   .story { padding: 0; }
   .story p { margin-top: .6rem; }
   .drawing { width: min(100%, 21rem); margin: 2rem auto 0; }
-  .poems { margin-top: .5rem; }
-  .poems a { min-height: 44px; }
+  .links { margin-top: .5rem; }
+  .links a { min-height: 44px; }
 }
 @media (max-width: 23rem) {
   .intro { flex-wrap: wrap; }

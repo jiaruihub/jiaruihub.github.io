@@ -14,6 +14,7 @@
     } catch {}
   </script>
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../assets/home.css">
   <link rel="stylesheet" href="research.css">
   <script defer src="../site.js"></script>
   <script defer src="../bandits.js"></script>
@@ -21,8 +22,8 @@
 <body id="research">
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap masthead">
-    <a class="wordmark" href="../" aria-label="Home">
-      <img src="../assets/images/dot.svg" alt="" width="15" height="15">
+    <a class="home" href="../" aria-label="Home">
+      <img src="../assets/images/dot.svg" alt="" width="27" height="27">
     </a>
     <nav aria-label="Main">
       <a href="../">About</a>
@@ -102,9 +103,57 @@
         <div class="summary-text">
           <p>Imagine choosing between options described by thousands of features, only a few of which affect the reward. We ask how much a quantum learner loses while figuring out which options work best.</p>
           <p><a href="https://jiaruihub.github.io/qslb/full.pdf">Full paper (PDF)</a> · <a href="https://github.com/jiaruihub/qslb">Code and data</a></p>
-          <p class="note">Our earlier paper on sparse linear bandits won the Best Student Paper Award at IEEE qCCL 2026.</p>
+          <p class="note">Our <a href="#smoothed-exploration">earlier paper on sparse linear bandits</a> won a Best Student Paper Award at IEEE qCCL 2026.</p>
         </div>
       </details>
+    </section>
+
+    <section class="block bibliography" id="all-papers" aria-labelledby="all-title">
+      <h2 id="all-title">All papers</h2>
+      <ol>
+        <li>
+          <span class="where">AAAI 2027</span>
+          <div>
+            <h3><a href="#variation-budget">Non-Stationary Quantum Bandits under a Variation Budget</a></h3>
+            <p>Jiarui Hu, Sourav Chakraborty, Lijun Chen</p>
+          </div>
+        </li>
+        <li>
+          <span class="where">AAAI 2027</span>
+          <div>
+            <h3><a href="#sparse-linear-bandits">Sparse Quantum Linear Bandits with Polylogarithmic Regret</a></h3>
+            <p>Jiarui Hu, Wenzhi Chen, Lijun Chen</p>
+          </div>
+        </li>
+        <li id="smoothed-exploration">
+          <span class="where">IEEE qCCL 2026</span>
+          <div>
+            <h3><a href="https://doi.org/10.1109/qCCL70331.2026.11668575">An Efficient Quantum Algorithm for Sparse Linear Bandits via Smoothed Exploration</a></h3>
+            <p>Jiarui Hu, Wenzhi Chen, Shipra Singh, Lijun Chen · <a href="https://www.ieeeqccl2026.com/awards">Best Student Paper Award</a></p>
+          </div>
+        </li>
+        <li>
+          <span class="where">Complex Networks 2024</span>
+          <div>
+            <h3><a href="https://doi.org/10.1007/978-3-031-82435-7_24">Modelling the Influence of Deinfluencers</a></h3>
+            <p>Jiarui Hu, Tzu-Yi Chen · Springer, 2025</p>
+          </div>
+        </li>
+        <li>
+          <span class="where">Forthcoming</span>
+          <div>
+            <h3>Modelling the Influence of Deinfluencers under Cost Constraints</h3>
+            <p>Jiarui Hu, Tzu-Yi Chen · <i>Complex Systems</i></p>
+          </div>
+        </li>
+        <li>
+          <span class="where">Under review</span>
+          <div>
+            <h3>On Regret Bounds of Quantum Bandit Algorithms</h3>
+            <p>Jiarui Hu, Wenzhi Chen, Sourav Chakraborty, Lijun Chen · <a href="https://github.com/jiaruihub/quantum-bandit-regret-bounds">Code and data</a></p>
+          </div>
+        </li>
+      </ol>
     </section>
   </main>
   <footer class="wrap">

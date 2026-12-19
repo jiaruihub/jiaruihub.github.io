@@ -32,7 +32,7 @@ if (document.body.id === 'about') {
   const redirects = new Map([
     ['#research', 'research/'],
     ['#personal', 'personal/'],
-    ['#writing', 'personal/#poetry'],
+    ['#writing', 'personal/#writing'],
     ['#variation-budget', 'research/#variation-budget'],
     ['#sparse-linear-bandits', 'research/#sparse-linear-bandits']
   ]);
