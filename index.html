@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jiarui (Hubery) Hu · Computer Science at CU Boulder</title>
-  <meta name="description" content="Jiarui Hu (胡家睿), also known as Hubery. PhD student at CU Boulder interested in AI and quantum computing, currently studying quantum algorithms for sequential decision-making.">
+  <meta name="description" content="Jiarui Hu, also known as Hubery. PhD student at CU Boulder interested in AI and quantum computing, currently studying quantum algorithms for sequential decision-making.">
   <link rel="icon" href="assets/images/dot.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +37,7 @@
   <main class="wrap" id="main">
     <section class="intro" aria-labelledby="name">
       <div class="bio">
-        <h1 id="name">Hey, I’m Jiarui Hu <span class="name-alt">(<span class="chinese-name" lang="zh-Hans">胡家睿</span>).</span></h1>
+        <h1 id="name">Hey, I’m Jiarui Hu.</h1>
         <p>You can also call me <strong>Hubery</strong>. I’m a PhD student in computer science at the
           <a href="https://www.colorado.edu/cs/">University of Colorado Boulder</a>, advised by
           <a href="https://spot.colorado.edu/~lich1539/">Lijun Chen</a>. I earned my BA in mathematics and computer science at <a href="https://www.pomona.edu/">Pomona College</a>.
@@ -82,9 +82,21 @@
     </section>
   </main>
 
-  <footer class="foothills">
-    <img src="assets/images/flatirons.webp" width="1536" height="1024"
-      alt="A vermilion sun above the ridgeline of Boulder’s Flatirons.">
+  <footer class="foothills" aria-label="Three views of Boulder’s Flatirons">
+    <div class="landscapes">
+      <img src="assets/images/flatirons.webp" width="1536" height="1024"
+        alt="An ink wash of the Flatirons with mist between the pines and a vermilion sun.">
+      <img src="assets/images/flatirons-modernist.webp" width="1536" height="1024" aria-hidden="true"
+        alt="The same ridgeline in cobalt and ochre triangles beneath a red disc." fetchpriority="low">
+      <img src="assets/images/flatirons-woodcut.webp" width="1536" height="1024" aria-hidden="true"
+        alt="A black woodcut of the Flatirons with a crooked pine and a red sun." fetchpriority="low">
+    </div>
+    <button class="rotation" type="button" aria-label="Pause slideshow" hidden>
+      <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+        <path class="pause" d="M7 4v12m6-12v12"/>
+        <path class="play" d="M6 4l10 6-10 6z"/>
+      </svg>
+    </button>
   </footer>
 </body>
 </html>

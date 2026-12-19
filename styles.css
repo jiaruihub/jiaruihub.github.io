@@ -10,12 +10,6 @@
   font-weight: 100 900;
   font-display: swap;
 }
-@font-face {
-  font-family: "Ma Shan Zheng";
-  src: url("assets/fonts/ma-shan-zheng-name.woff2") format("woff2");
-  unicode-range: U+5BB6, U+777F, U+80E1;
-  font-display: swap;
-}
 
 :root {
   color-scheme: light;
@@ -27,7 +21,6 @@
   --tint: #f0f4f7;
   --accent: #235f9f;
   --blue: #376c9e;
-  --name: #b63e25;
   --red: #d14b2c;
   --serif: Newsreader, Georgia, serif;
   --gap: clamp(1.25rem, 2.4vw, 2rem);
@@ -42,7 +35,6 @@
   --rule: #37434d;
   --tint: #202a32;
   --accent: #8fc4ff;
-  --name: #ff997e;
   --red: #ff9074;
   --blue: #8cbfe7;
 }
@@ -98,15 +90,6 @@ h1 {
   letter-spacing: -.03em;
   margin-bottom: 1rem;
 }
-.name-alt { white-space: nowrap; font-size: .85em; }
-.chinese-name {
-  display: inline-block;
-  vertical-align: -.02em;
-  white-space: nowrap;
-  color: var(--name);
-  font: 400 1.03em/1 "Ma Shan Zheng", "Kaiti SC", serif;
-  letter-spacing: .02em;
-}
 .bio { min-width: 0; container-type: inline-size; }
 .bio p { font-size: clamp(1rem, 1.45vw, 1.11rem); line-height: 1.67; text-wrap: pretty; }
 #cv:target { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
@@ -146,17 +129,46 @@ h2 { font-size: clamp(1.55rem, 2.2vw, 1.88rem); line-height: 1.18; letter-spacin
 .paper-title { font-size: clamp(1.28rem, 1.78vw, 1.48rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: pretty; }
 footer.wrap { border-top: 1px solid var(--rule); color: var(--subtle); padding: 1.65rem 0 2.5rem; font-size: .9rem; }
 
-/* The top of the full print forms a shallow skyline at the end of About. */
-.foothills { margin: auto auto 0; width: min(100%, 64rem); }
-.foothills img {
-  display: block; width: 100%; height: auto; aspect-ratio: 5 / 1; min-height: 7rem;
-  object-fit: cover; object-position: center 5%;
-  mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
-  mix-blend-mode: multiply; filter: brightness(1.016);
+/* The three complete prints share a canvas so the paper and the sun stay still. */
+.foothills {
+  position: relative;
+  width: min(76%, 22rem);
+  margin: auto auto clamp(2rem, 5vw, 4rem);
 }
-[data-theme="dark"] .foothills img {
+.landscapes {
+  display: grid;
+  mix-blend-mode: multiply;
+  filter: brightness(1.016);
+}
+[data-theme="dark"] .landscapes {
   mix-blend-mode: screen;
   filter: brightness(1.016) invert(1) hue-rotate(180deg) saturate(.8);
+}
+.landscapes img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: plus-lighter;
+}
+.landscapes img[aria-hidden="true"] { opacity: 0; }
+.rotation {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: end;
+  color: var(--subtle);
+}
+.rotation svg { margin: 0 -.75rem 0 0; }
+.rotation .play, .rotation.paused .pause { display: none; }
+.rotation.paused .play { display: block; }
+.rotation:is(:hover, :focus-visible) { color: var(--accent); }
+@media (hover: hover) {
+  .rotation:not(:hover, :focus-visible, .paused) { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .landscapes img { transition: opacity 1.6s ease-in-out; }
+  .rotation { transition: opacity .2s ease; }
 }
 
 @media (max-width: 63rem) {

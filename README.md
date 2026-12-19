@@ -15,7 +15,8 @@ Open [the local site](http://127.0.0.1:8000/) and refresh after edits.
 ## Editing
 
 - Edit the biography and two short research highlights in `index.html`. Each title links directly to its paper on the research page.
-- The About footer uses the top of the Flatirons print. Adjust the crop in `.foothills img` in `styles.css`. Keep the full image available under [Art](https://jiaruihub.github.io/personal/#art) alongside the other AI-generated illustrations. Each linked thumbnail in `.illustrations` in `personal/index.html` opens the full WebP in a new tab.
+- The About footer shows complete 3:2 illustrations of the Flatirons. Add matching prints to `.landscapes` in `index.html` with dimensions, alt text and `aria-hidden="true"` on each additional view. `site.js` starts the slideshow when it comes into view and respects reduced motion. Click the art to pause or resume.
+- [Art](https://jiaruihub.github.io/personal/#art) keeps the original ink wash alongside the other AI illustrations. Each linked thumbnail in `.illustrations` in `personal/index.html` opens the full WebP in a new tab.
 - The CV request in the first paragraph opens an email draft. Keep its `cv` ID for bookmarks and the `/cv/` redirect.
 - Add citations to the “All papers” list in `research/index.html`. Only selected papers need a summary above the list. Keep the ID on each `details` element stable so shared links open the right paper. The figure and example styles live in `research/research.css`.
 - About and Research use the typography, colors and navigation styles in `styles.css`. Personal has its own layout and styles in `personal/`. Change the header on all three pages when adding a new navigation entry.
@@ -36,7 +37,7 @@ node --test tests/bandits.test.js
 
 ## Credits
 
-The Art collection and Playground covers were created with OpenAI image generation. The print *Folds* combines the indigo curves of a landscape with the shape of the Code cover. Writing uses the tangerine from `personal/prints-v2.webp`. The three other prints each have a separate WebP file. The Art and Code covers draw on imagery from [long March](https://allpoetry.com/poem/18953969-long-March-by-Aminoak) and [Kernels](https://allpoetry.com/poem/18909879-Kernels-by-Aminoak). Newsreader, Inter and the Ma Shan Zheng name subset are bundled with their licenses in `assets/fonts/`.
+The Flatirons views, Art collection and Playground covers were created with OpenAI image generation. The print *Folds* combines the indigo curves of a landscape with the shape of the Code cover. Writing uses the tangerine from `personal/prints-v2.webp`. The three other prints each have a separate WebP file. The Art and Code covers draw on imagery from [long March](https://allpoetry.com/poem/18953969-long-March-by-Aminoak) and [Kernels](https://allpoetry.com/poem/18909879-Kernels-by-Aminoak). Newsreader and Inter are bundled with their licenses in `assets/fonts/`.
 
 ## Publishing
 
