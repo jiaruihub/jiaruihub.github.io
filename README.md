@@ -14,17 +14,18 @@ Open [the local site](http://127.0.0.1:8000/) and refresh after edits.
 
 ## Editing
 
-- Edit the biography and two short research highlights in `index.html`. Each title links directly to its paper on the research page.
-- The About footer shows complete 3:2 illustrations of the Flatirons. Add matching prints to `.landscapes` in `index.html` with dimensions, alt text and `aria-hidden="true"` on each additional view. `site.js` starts the slideshow when it comes into view and respects reduced motion. Click the art to pause or resume.
-- [Art](https://jiaruihub.github.io/personal/#art) keeps the original ink wash alongside the other AI illustrations. Each linked thumbnail in `.illustrations` in `personal/index.html` opens the full WebP in a new tab.
+- Edit the biography and the two selected lists in `index.html`. Each list displays up to two rows before enabling independent scrolling and up/down buttons. The headings stay outside the scroll areas. Keep the list IDs and heading references intact.
+- To publish a project, replace the empty message in `project/index.html` with a project entry that has a unique ID. To feature it on About, copy a research list item into the second `.highlights-list` and change the link to `project/#your-id`, the venue to a year or category, and the title to the project name. The empty message disappears automatically.
+- The About footer opens on Geometric. Add matching 3:2 prints to `.landscapes` in `index.html` with dimensions, alt text, a unique `data-style` label and `aria-hidden="true"` on each additional view. `site.js` builds the selector, starts rotation when the art enters view and respects reduced motion. Choosing a style or swiping pauses rotation. Click the art or the playback button to toggle it.
+- [Art](https://jiaruihub.github.io/personal/#art) groups the four Flatirons studies above the other AI illustrations. Each linked thumbnail in `.illustrations` in `personal/index.html` opens the full WebP in a new tab.
 - The CV request in the first paragraph opens an email draft. Keep its `cv` ID for bookmarks and the `/cv/` redirect.
 - Add citations to the “All papers” list in `research/index.html`. Only selected papers need a summary above the list. Keep the ID on each `details` element stable so shared links open the right paper. The figure and example styles live in `research/research.css`.
-- About and Research use the typography, colors and navigation styles in `styles.css`. Personal has its own layout and styles in `personal/`. Change the header on all three pages when adding a new navigation entry.
+- About, Research and Project use the typography, colors and navigation styles in `styles.css`. Personal has its own layout and styles in `personal/`. When adding a page, update the four headers, `NAV_PAGES` in `tests/check.py` and the published paths in `publish.sh`.
 - To add a print, add an item in `.prints`, link it to a matching section in `.notes`, and give its art a background in `personal/personal.css`. Keep the existing IDs for bookmarks. No scripts are needed to read the notes or visit the poetry links.
 - `personal/playground.js` adds the print viewer, drawing, shuffling and drag controls. Sketches live in the page and disappear on reload. The `formerLinks` map keeps older bookmarks working after a category changes.
-- All three pages share the blue home button and the Playground star in `assets/home.css`. Hover and focus effects respect reduced motion.
+- All four pages share the blue home button and the Playground star in `assets/home.css`. Hover and focus effects respect reduced motion.
 - `site.js` handles theme preference, offline paths and old homepage bookmarks. `bandits.js` is loaded only on the research page.
-- Old CV, publication, project and poetry links redirect to their current destinations.
+- The Project page is at `/project/`. The older `/projects/` and `/projects/poetry/` bookmarks still lead to Personal and Writing. The CV and publication redirects also remain in place.
 
 ## Checks
 

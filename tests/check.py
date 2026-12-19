@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-NAV_PAGES = [ROOT / folder / "index.html" for folder in ("", "research", "personal")]
+NAV_PAGES = [ROOT / folder / "index.html" for folder in ("", "research", "project", "personal")]
 pages = {}
 references = []
 errors = []

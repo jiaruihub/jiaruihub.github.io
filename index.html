@@ -26,6 +26,7 @@
     <nav aria-label="Main">
       <a href="./" aria-current="page">About</a>
       <a href="./research/">Research</a>
+      <a href="./project/">Project</a>
       <a href="./personal/">Personal</a>
     </nav>
     <button class="theme icon-button" type="button" hidden aria-label="Dark mode" aria-pressed="false">
@@ -63,9 +64,9 @@
     <section class="block highlights" aria-labelledby="highlights-title">
       <div class="section-header">
         <h2 id="highlights-title">Selected research</h2>
-        <a class="more-research" href="research/">View all research</a>
+        <a class="view-all" href="research/" aria-label="View all research">View all<span> research</span></a>
       </div>
-      <ul class="highlights-list">
+      <ul class="highlights-list" aria-labelledby="highlights-title">
         <li>
           <a href="research/#variation-budget">
             <span class="venue">AAAI 2027</span>
@@ -80,23 +81,35 @@
         </li>
       </ul>
     </section>
+
+    <section class="block highlights" aria-labelledby="selected-project-title">
+      <div class="section-header">
+        <h2 id="selected-project-title">Selected project</h2>
+        <a class="view-all" href="project/" aria-label="View all projects">View all<span> projects</span></a>
+      </div>
+      <ul class="highlights-list" aria-labelledby="selected-project-title"></ul>
+      <p class="empty-list">No projects to share yet.</p>
+    </section>
   </main>
 
   <footer class="foothills" aria-label="Three views of Boulder’s Flatirons">
     <div class="landscapes">
-      <img src="assets/images/flatirons.webp" width="1536" height="1024"
-        alt="An ink wash of the Flatirons with mist between the pines and a vermilion sun.">
-      <img src="assets/images/flatirons-modernist.webp" width="1536" height="1024" aria-hidden="true"
-        alt="The same ridgeline in cobalt and ochre triangles beneath a red disc." fetchpriority="low">
-      <img src="assets/images/flatirons-woodcut.webp" width="1536" height="1024" aria-hidden="true"
+      <img src="assets/images/flatirons-modernist.webp" width="1536" height="1024" data-style="Geometric"
+        alt="Boulder’s Flatirons in cobalt and ochre triangles beneath a red disc.">
+      <img src="assets/images/flatirons-woodcut.webp" width="1536" height="1024" data-style="Woodcut" aria-hidden="true"
         alt="A black woodcut of the Flatirons with a crooked pine and a red sun." fetchpriority="low">
+      <img src="assets/images/flatirons.webp" width="1536" height="1024" data-style="Ink wash" aria-hidden="true"
+        alt="An ink wash of the Flatirons with mist between the pines and a vermilion sun." fetchpriority="low">
     </div>
-    <button class="rotation" type="button" aria-label="Pause slideshow" hidden>
-      <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
-        <path class="pause" d="M7 4v12m6-12v12"/>
-        <path class="play" d="M6 4l10 6-10 6z"/>
-      </svg>
-    </button>
+    <div class="art-controls" hidden>
+      <div role="radiogroup" aria-label="Flatirons style"></div>
+      <button class="rotation" type="button" aria-label="Pause slideshow">
+        <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+          <path class="pause" d="M7 4v12m6-12v12"/>
+          <path class="play" d="M6 4l10 6-10 6z"/>
+        </svg>
+      </button>
+    </div>
   </footer>
 </body>
 </html>
