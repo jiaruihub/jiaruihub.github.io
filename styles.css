@@ -45,7 +45,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--copy);
-  font: 400 1rem/1.65 Inter, system-ui, sans-serif;
+  font: 400 .9375rem/1.65 Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 3px; }
@@ -69,7 +69,7 @@ button svg, .contacts svg { stroke: currentColor; stroke-width: 1.7; stroke-line
 .masthead, nav, .contacts, .contacts a, .demo-link { display: flex; align-items: center; }
 .masthead { min-height: 5rem; border-bottom: 1px solid var(--rule); }
 nav { margin-left: auto; gap: clamp(1.5rem, 3.1vw, 2.65rem); }
-nav a, .contacts a, .demo-link { font-size: .97rem; font-weight: 500; }
+nav a, .contacts a, .demo-link { font-size: .9rem; font-weight: 500; }
 nav a { position: relative; padding: .64rem 0; }
 nav a[aria-current]::after {
   content: ""; position: absolute; bottom: .23rem; height: 2px; background: currentColor; left: 0; right: 0;
@@ -87,21 +87,22 @@ nav a[aria-current], nav a:hover, .contacts a:hover, .icon-button:hover { color:
 #project main p { color: var(--subtle); }
 .intro { padding: clamp(2.8rem, 4.55vw, 4rem) 0 clamp(2.4rem, 3.6vw, 3.25rem); }
 h1 {
-  font-size: clamp(1.78rem, 2.7vw, 2.25rem);
+  font-size: clamp(1.65rem, 2.55vw, 2.125rem);
   line-height: 1.2;
   letter-spacing: -.03em;
   margin-bottom: 1rem;
 }
 .bio { min-width: 0; container-type: inline-size; }
-.bio p { font-size: clamp(1rem, 1.45vw, 1.11rem); line-height: 1.67; text-wrap: pretty; }
+.bio p, .research-intro p { font-size: clamp(.9375rem, 1.3vw, 1rem); text-wrap: pretty; }
+.bio p { line-height: 1.67; }
 #contact:not(:target):not(.revealed) { display: none; }
 #contact { margin-top: 1rem; font-size: .94rem; line-height: 1.6; overflow-wrap: anywhere; }
 #cv:target { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 .contacts { gap: 0 clamp(1.5rem, 4cqi, 2.2rem); list-style: none; padding: 0; margin: 1.1rem 0 -.6rem; flex-wrap: wrap; }
-.contacts a { color: var(--ink); gap: .4rem; min-height: 2.75rem; white-space: nowrap; font-size: .94rem; }
+.contacts a { color: var(--ink); gap: .4rem; min-height: 2.75rem; white-space: nowrap; }
 @container (max-width: 31rem) {
   .contacts { justify-content: space-between; column-gap: .5rem; }
-  .contacts a { font-size: .9rem; gap: .32rem; }
+  .contacts a { gap: .32rem; }
 }
 @container (max-width: 29rem) {
   .contacts .google { display: none; }
@@ -120,13 +121,13 @@ h1 {
 /* Research highlights and shared section headings */
 .block { padding: 2.9rem 0; border-top: 1px solid var(--rule); }
 .section-header, footer.wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-h2 { font-size: clamp(1.55rem, 2.2vw, 1.88rem); line-height: 1.18; letter-spacing: -.025em; }
-.demo-link { gap: .56rem; min-height: 2.75rem; color: var(--accent); font-size: .923rem; }
+h2 { font-size: clamp(1.425rem, 2.05vw, 1.75rem); line-height: 1.18; letter-spacing: -.025em; }
+.demo-link { gap: .56rem; min-height: 2.75rem; color: var(--accent); }
 .demo-link:hover { text-decoration: underline; text-underline-offset: .22em; }
 #about .highlights { padding-block: 1.5rem 1.65rem; }
 .highlights .section-header { flex-flow: row wrap; align-items: center; gap: .5rem; }
 .highlights h2 { margin-right: auto; }
-.view-all { color: var(--accent); font-size: .95rem; font-weight: 500; padding-block: .65rem; }
+.view-all { color: var(--accent); font-size: .9rem; font-weight: 500; padding-block: .65rem; }
 .view-all:hover, .highlights-list a:hover .paper-title { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 .highlights-list {
   list-style: none; padding: 0; margin: .5rem 0 0;
@@ -140,7 +141,7 @@ h2 { font-size: clamp(1.55rem, 2.2vw, 1.88rem); line-height: 1.18; letter-spacin
 }
 .highlights-list li { scroll-snap-align: start; }
 .highlights-list:not(:has(li)), .highlights-list:has(li) + .empty-list { display: none; }
-.empty-list { margin: .55rem 0 .7rem; color: var(--subtle); font-size: .96rem; }
+.empty-list { margin: .55rem 0 .7rem; color: var(--subtle); }
 .highlights-list a:focus-visible { outline-offset: -2px; }
 .list-controls { display: flex; }
 .list-controls button { display: grid; place-items: center; width: 2.35rem; height: 2.75rem; color: var(--accent); }
@@ -154,7 +155,7 @@ h2 { font-size: clamp(1.55rem, 2.2vw, 1.88rem); line-height: 1.18; letter-spacin
 .highlights-list a { display: grid; grid-template-columns: 6.6rem 1fr; align-items: baseline; padding: .86rem 0; }
 .highlights-list li + li { border-top: 1px solid var(--rule); }
 .venue { color: var(--accent); font-size: .89rem; font-weight: 575; }
-.paper-title { font-size: clamp(1.28rem, 1.78vw, 1.48rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: pretty; }
+.paper-title { font-size: clamp(1.1875rem, 1.65vw, 1.375rem); line-height: 1.3; letter-spacing: -.02em; text-wrap: pretty; }
 footer.wrap { border-top: 1px solid var(--rule); color: var(--subtle); padding: 1.65rem 0 2.5rem; font-size: .9rem; }
 
 /* The three complete prints share a canvas so the paper and the sun stay still. */
@@ -219,9 +220,8 @@ footer.wrap { border-top: 1px solid var(--rule); color: var(--subtle); padding: 
   .theme { margin-left: 1rem; }
   .theme::before { display: none; }
   nav { gap: 1.1rem; }
-  nav a { font-size: .9rem; }
   .intro { padding: 2.7rem 0 1.65rem; }
-  h1 { font-size: clamp(1.6rem, 7.7vw, 2.05rem); }
+  h1 { font-size: clamp(1.5rem, 7.2vw, 1.925rem); }
   .contacts { margin-top: 1rem; }
   .block { padding: 2.1rem 0; }
 }
@@ -237,7 +237,7 @@ footer.wrap { border-top: 1px solid var(--rule); color: var(--subtle); padding: 
   .view-all span { display: none; }
   .highlights:has(.list-controls) .section-header { column-gap: .15rem; }
   .list-controls button { width: 2rem; }
-  .highlights:has(.list-controls) h2 { font-size: clamp(1.18rem, 5.5vw, 1.55rem); }
+  .highlights:has(.list-controls) h2 { font-size: clamp(1.125rem, 5.2vw, 1.425rem); }
   .section-header { flex-direction: column; align-items: flex-start; gap: .1rem; }
   footer.wrap { font-size: .82rem; flex-wrap: wrap; }
 }
