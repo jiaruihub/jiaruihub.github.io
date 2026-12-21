@@ -1,5 +1,5 @@
 .research-intro { padding: clamp(2.75rem, 4.55vw, 4rem) 0 2.5rem; }
-.research-intro p { font-size: clamp(1rem, 1.35vw, 1.11rem); max-width: 66ch; text-wrap: pretty; }
+.research-intro p { max-width: 66ch; }
 .paper[open]:target .paper-title { color: var(--accent); }
 .paper + .paper { border-top: 1px solid var(--rule); }
 .paper summary {
@@ -21,8 +21,8 @@
 .blue-dots { fill: var(--blue); }
 .red-dots { fill: var(--red); }
 .citation { display: flex; flex-direction: column; gap: .28rem; }
-.paper-title { font-size: clamp(1.36rem, 2vw, 1.65rem); font-weight: 535; line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }
-.authors { font-size: .956rem; color: var(--subtle); }
+.paper-title { font-size: clamp(1.25rem, 1.85vw, 1.525rem); font-weight: 535; line-height: 1.2; letter-spacing: -.02em; text-wrap: pretty; }
+.authors { font-size: .91rem; color: var(--subtle); }
 .toggle {
   justify-self: end;
   width: 2.14rem;
@@ -56,7 +56,7 @@ summary:hover .paper-title { color: var(--accent); }
 .bibliography li + li { border-top: 1px solid var(--rule); }
 .bibliography li:last-child { padding-bottom: 0; }
 .bibliography .where { font-size: .87rem; font-weight: 570; color: var(--accent); }
-.bibliography h3 { font-size: 1.01rem; font-weight: 580; line-height: 1.42; margin: 0; color: var(--ink); text-wrap: pretty; }
+.bibliography h3 { font-size: 1em; font-weight: 580; line-height: 1.42; margin: 0; color: var(--ink); text-wrap: pretty; }
 .bibliography p { color: var(--subtle); font-size: .9rem; margin-top: .2rem; }
 .bibliography h3 a { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .22em; }
 .bibliography h3 a:hover, .bibliography :target h3 a { color: var(--accent); text-decoration-color: currentColor; }
@@ -75,7 +75,7 @@ dialog {
   border-radius: .85rem;
 }
 dialog::backdrop { background: rgb(10 20 30 / .46); }
-dialog h2 { margin: .15rem 2rem .9rem 0; font-size: 2rem; }
+dialog h2 { margin: .15rem 2rem .9rem 0; font-size: 1.875rem; }
 .close { position: absolute; right: .6rem; top: .65rem; font-size: 1.65rem; }
 #plot { width: 100%; display: block; overflow: visible; }
 #plot text { fill: var(--subtle); font-size: 14px; }
@@ -92,18 +92,17 @@ input[type="range"] { width: 100%; height: 2.4rem; margin: 0; accent-color: var(
 
 @media (max-width: 49rem) {
   .paper summary { grid-template-columns: 6.2rem 1fr 1.8rem; gap: .9rem; padding: 1.5rem 0; }
-  .authors { font-size: .91rem; }
   .summary-text { padding: 0 0 1.5rem; }
   .toggle { width: 1.8rem; height: 1.8rem; }
 }
 @media (max-width: 36rem) {
   .paper summary { grid-template-columns: 1fr 2rem; align-items: start; padding: 1.15rem 0; }
-  .paper-title { font-size: 1.42rem; }
+  .paper-title { font-size: 1.3rem; }
   .thumbnail { display: none; }
   #plot text { font-size: 18px; }
-  dialog h2 { font-size: 1.77rem; }
+  dialog h2 { font-size: 1.65rem; }
 }
 @media (max-width: 22rem) {
   #plot text { font-size: 20px; }
-  dialog h2 { font-size: 1.6rem; }
+  dialog h2 { font-size: 1.5rem; }
 }
