@@ -15,6 +15,27 @@ theme.addEventListener('click', () => {
 syncThemeButton();
 theme.hidden = false;
 
+// Leave the address out of static links and the initial DOM. Without JavaScript
+// the link leads to the contact instructions on About.
+for (const link of document.querySelectorAll('a[data-contact]')) {
+  link.addEventListener('click', event => {
+    if (!event.isTrusted || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const mailbox = ['hubery', 'hu'].join('.');
+    const address = [mailbox, 'colorado.edu'].join('@');
+    const subject = link.dataset.contact === 'cv' ? '?subject=CV%20request' : '';
+    // Leave a copyable address for visitors without a default email app.
+    const contact = document.getElementById('contact');
+    if (contact) {
+      contact.textContent = address;
+      contact.classList.add('revealed');
+    } else {
+      link.textContent = address;
+    }
+    window.location.assign('mailto:' + address + subject);
+  });
+}
+
 // Directory URLs are served by GitHub Pages. A local file needs an explicit filename.
 function pageURL(path) {
   const url = new URL(path, location.href);

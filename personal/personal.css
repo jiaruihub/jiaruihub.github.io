@@ -169,6 +169,10 @@ dialog :focus-visible { outline-color: #163fb5; }
 canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .surface canvas { pointer-events: auto; touch-action: none; cursor: crosshair; }
 .inks { margin: .7rem 0 -.55rem -.45rem; }
+.ink.red { --ink: #ff3b16; }
+.ink.blue { --ink: #1645ea; }
+.ink.black { --ink: #191914; }
+.ink.white { --ink: #fffdf0; }
 .ink::after { content: ""; background: var(--ink); width: 26px; aspect-ratio: 1; border-radius: 50%; border: 1px solid #19191438; }
 .ink[aria-pressed="true"]::after { outline: 2px solid; outline-offset: 3px; }
 .clear { margin-left: auto; min-height: 44px; font: 1rem var(--mono); text-decoration: underline; text-underline-offset: .2em; }

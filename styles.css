@@ -94,6 +94,8 @@ h1 {
 }
 .bio { min-width: 0; container-type: inline-size; }
 .bio p { font-size: clamp(1rem, 1.45vw, 1.11rem); line-height: 1.67; text-wrap: pretty; }
+#contact:not(:target):not(.revealed) { display: none; }
+#contact { margin-top: 1rem; font-size: .94rem; line-height: 1.6; overflow-wrap: anywhere; }
 #cv:target { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 .contacts { gap: 0 clamp(1.5rem, 4cqi, 2.2rem); list-style: none; padding: 0; margin: 1.1rem 0 -.6rem; flex-wrap: wrap; }
 .contacts a { color: var(--ink); gap: .4rem; min-height: 2.75rem; white-space: nowrap; font-size: .94rem; }

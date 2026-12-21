@@ -2,16 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://jiaruihub.github.io/personal/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Playground · Jiarui Hu</title>
   <meta name="description" content="Jiarui Hu’s personal playground for writing, visual art, skiing and climbing, and experiments with code and AI.">
   <link rel="icon" href="../assets/images/dot.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <script>
-    try {
-      if (localStorage.getItem('hubery.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    } catch {}
-  </script>
+  <script src="../assets/theme.js"></script>
   <link rel="stylesheet" href="personal.css">
   <link rel="stylesheet" href="../assets/home.css">
   <script defer src="../site.js"></script>
@@ -83,22 +82,22 @@
           <summary>AI-generated artwork</summary>
           <h3>Flatirons</h3>
           <ul class="flatirons" aria-label="Flatirons, full-size images open in a new tab">
-            <li><a href="../assets/images/flatirons-modernist.webp" target="_blank" rel="noopener">
+            <li><a href="../assets/images/flatirons-modernist.webp" target="_blank" rel="noopener noreferrer">
               <img src="../assets/images/flatirons-modernist.webp" width="1536" height="1024" loading="lazy"
                 alt="The peaks in cobalt and ochre triangles beneath a red disc.">
               Geometric
             </a></li>
-            <li><a href="../assets/images/flatirons-woodcut.webp" target="_blank" rel="noopener">
+            <li><a href="../assets/images/flatirons-woodcut.webp" target="_blank" rel="noopener noreferrer">
               <img src="../assets/images/flatirons-woodcut.webp" width="1536" height="1024" loading="lazy"
                 alt="Black ridges and pines cut into white paper under a red sun.">
               Woodcut
             </a></li>
-            <li><a href="../assets/images/flatirons.webp" target="_blank" rel="noopener">
+            <li><a href="../assets/images/flatirons.webp" target="_blank" rel="noopener noreferrer">
               <img src="../assets/images/flatirons.webp" width="1536" height="1024" loading="lazy"
                 alt="An ink landscape of Boulder’s Flatirons, with pines, three birds, and a vermilion sun.">
               Ink wash
             </a></li>
-            <li><a href="../assets/images/flatirons-gouache.webp" target="_blank" rel="noopener">
+            <li><a href="../assets/images/flatirons-gouache.webp" target="_blank" rel="noopener noreferrer">
               <img src="../assets/images/flatirons-gouache.webp" width="1536" height="1024" loading="lazy"
                 alt="Ochre cliffs rise from broad strokes of blue paint beside a crooked pine.">
               Gouache
@@ -106,12 +105,12 @@
           </ul>
           <h3>Other prints</h3>
           <ul aria-label="Other prints, full-size images open in a new tab">
-            <li><a href="../assets/images/folds.webp" target="_blank" rel="noopener">
+            <li><a href="../assets/images/folds.webp" target="_blank" rel="noopener noreferrer">
               <img src="../assets/images/folds.webp" width="1200" height="800" loading="lazy"
                 alt="Indigo curves rise and fold like waves around a small orange sun.">
               Folds
             </a></li>
-            <li><a href="swallow.webp" target="_blank" rel="noopener">
+            <li><a href="swallow.webp" target="_blank" rel="noopener noreferrer">
               <img src="swallow.webp" width="1536" height="1024" loading="lazy"
                 alt="A swallow rests on a plum branch dotted with red blossoms.">
               Swallow
@@ -144,10 +143,10 @@
           <canvas width="1200" height="1200" aria-label="Draw on this print with a finger or pointer"></canvas>
         </div>
         <div class="inks" role="group" aria-label="Drawing tools">
-          <button type="button" aria-label="Red ink" aria-pressed="true" class="ink" style="--ink:#ff3b16"></button>
-          <button type="button" aria-label="Blue ink" aria-pressed="false" class="ink" style="--ink:#1645ea"></button>
-          <button type="button" aria-label="Black ink" aria-pressed="false" class="ink" style="--ink:#191914"></button>
-          <button type="button" aria-label="White ink" aria-pressed="false" class="ink" style="--ink:#fffdf0"></button>
+          <button type="button" aria-label="Red ink" aria-pressed="true" class="ink red"></button>
+          <button type="button" aria-label="Blue ink" aria-pressed="false" class="ink blue"></button>
+          <button type="button" aria-label="Black ink" aria-pressed="false" class="ink black"></button>
+          <button type="button" aria-label="White ink" aria-pressed="false" class="ink white"></button>
           <button type="button" class="clear" disabled>Clear</button>
         </div>
       </div>

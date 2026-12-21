@@ -180,7 +180,7 @@ function setupDrawing(canvas, clear) {
     canvas.setPointerCapture(event.pointerId);
     pointer = event.pointerId;
     const [x, y] = point(event);
-    ctx.strokeStyle = viewer.querySelector('[aria-pressed="true"]').style.getPropertyValue('--ink');
+    ctx.strokeStyle = getComputedStyle(viewer.querySelector('.ink[aria-pressed="true"]')).getPropertyValue('--ink').trim();
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + .01, y);

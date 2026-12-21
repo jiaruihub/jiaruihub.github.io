@@ -27,13 +27,22 @@ Open [the local site](http://127.0.0.1:8000/) and refresh after edits.
 - `site.js` handles theme preference, offline paths and old homepage bookmarks. `bandits.js` is loaded only on the research page.
 - The Project page is at `/project/`. The older `/projects/` and `/projects/poetry/` bookmarks still lead to Personal and Writing. The CV and publication redirects also remain in place.
 
+## Search and privacy
+
+Keep the profile data in the homepage head consistent with the public biography. Include only canonical URLs in `sitemap.xml` and link to that file from `robots.txt`. Keep redirects out of the sitemap.
+
+Use `data-contact="email"` or `data-contact="cv"` on links to the homepage’s `#contact` instructions. The shared script assembles the address on activation and opens a draft. This discourages simple address harvesters. Anyone can still reconstruct the address from the public source or find it in earlier versions. Keep CV files and sensitive data out of the repository. Publishing stops if a file covered by the project’s ignore list is tracked.
+
+The browser policy allows scripts, styles, images and fonts from this site. Keep JavaScript and CSS in local files. The saved theme is applied by `assets/theme.js` before styles load.
+
 ## Checks
 
 ```sh
 python3 tests/check.py
+node --check assets/theme.js
 node --check site.js
 node --check personal/playground.js
-node --test tests/bandits.test.js
+node --test tests/bandits.test.js tests/contact.test.js
 ```
 
 ## Credits
